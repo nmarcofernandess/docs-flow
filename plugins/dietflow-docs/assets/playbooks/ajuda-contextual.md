@@ -1,19 +1,32 @@
-# Adicionar ou diagnosticar ajuda contextual
+# Ligar ou diagnosticar a ajuda contextual
 
-Use este playbook quando o pedido envolver o vínculo entre conteúdo e superfície. Autoria de texto não concede autorização para implementar UI. Quando o pedido incluir implementação, siga os patterns e o método do projeto.
+O "?" de uma tela abre um painel que mostra a página dos docs por cima da tela (a rota embutida `/ajuda/<caminho>`, a mesma página de `/docs` sem nav e sidebar). O dono do contrato é `docs/module-help/SISTEMA-AJUDA-CONTEXTUAL-DRAWER.md` no checkout; leia-o antes de mexer. Escrever a página não autoriza alterar painel, embed, middleware ou gate; quando o pedido incluir isso, siga o método do app.
 
-## Extensão autorizada
+## Ligar a ajuda de uma tela
 
-1. Identifique propósito da página, público e owner. Leia o contrato atual da família de ajuda e seus consumidores.
-2. Localize a coleção e o padrão de quick/guia/meta. Prepare conteúdo verdadeiro e a navegação local/ancestral antes de declarar um destino de ajuda.
-3. No DietFlow, uma superfície pode receber ajuda pela configuração de MainGenericEditor (MGE, shell de editor) ou por ModuleHelpButton em uma superfície independente. Confira o mecanismo, props e posições atuais no owner; não copie API congelada deste exemplo.
-4. Preserve um conteúdo quick compartilhado entre site e drawer e a interseção real de sua gramática. Leia os dois mapas e o gate. Não crie uma cópia em TypeScript nem reconstrua o shell.
-5. Confira slug, arquivos, metas, links e efeito do comando existente mais restrito que observa a propriedade. Conteúdo e aparência exigem evidências diferentes; inspecione renderização representativa se alterar composição.
+Nesta ordem, o gate trabalha a seu favor:
 
-Exemplo fictício: uma página de Propostas passa a ter ajuda. O pacote editorial prepara quick/guia e entrada de navegação. Uma tarefa que também autorize implementação conecta o trigger ao slug pelo shell já usado pela página. O resultado esperado é ler o mesmo quick no drawer e no site e abrir o aprofundamento correto, sem cópia paralela. Esse exemplo não declara a existência de Propostas no DietFlow.
+1. **Página.** `content/docs/<seção>/<assunto>/index.mdx`, com a pasta no `pages` do `meta.json` da mãe. O título nomeia o assunto.
+2. **Caminho.** O tópico em `HELP_TOPICS` (`src/lib/docs/help-topics.ts`), só `{ path }`; o caminho no fim de `HELP_PATHS_EVER_KEPT` (`src/lib/docs/redirects.ts`).
+3. **Tela.** No editor, `helpTopic` na config do módulo, da aba, do standalone ou do favorito. Fora do editor, a entrada em `HELP_SCREENS` (`src/lib/docs/help-screens.ts`) e `helpScreen="<id>"` em quem monta a tela. Casca compartilhada só repassa. Tela desligada por decreto só liga com decisão nova.
 
-## Diagnóstico finito
+Rode `npm run check:module-help-docs`; cada erro diz o que fazer e em qual arquivo.
 
-Identifique ambiente, checkout e slug antes de editar. Distinga: arquivo/geração ausente; construção incompatível com o mapa do drawer; link/meta incorreto; ou falha de carregamento do chunk. Leia o ponto que falhou e o consumidor real. O gate estrutural não prova conteúdo clínico, navegação inteira ou fidelidade visual.
+A tela guarda só um caminho. Título, rótulo e botão do painel não existem no app: o painel deriva tudo da página. Não crie cópia da página em TypeScript, wrapper do painel, conteúdo no corpo do drawer ou fonte paralela.
 
-No owner atual de ajuda, confira a boundary local, diagnóstico com docPath, retry do loader e link para o guia antes de presumir que o texto está ausente. Repetir rede ou mexer no MDX sem causa confirmada pode esconder o erro. Registre ação, resultado e limite no relato existente. Não crie telemetria, harness ou fallback novo por rotina.
+Exemplo fictício: uma tela de Propostas ganha ajuda. A página `content/docs/gestao/propostas/index.mdx` nasce com título "Propostas", o tópico `propostas: { path: 'gestao/propostas' }` entra no registro e no fim dos caminhos guardados, e a tela passa o tópico pela config. O "?" abre a página inteira; um link `/docs/...` dentro dela navega no painel e o voltar retorna. Isso não declara que Propostas existe no DietFlow.
+
+## Diagnosticar
+
+Identifique ambiente, checkout e caminho antes de editar. Separe as causas:
+
+| Sinal | Onde olhar |
+|---|---|
+| Estado vazio "página não encontrada" | O caminho do tópico abre página? Saiu sem redirect? (`DOCS_REDIRECTS`, gate) |
+| Página abre no site e não no painel | Erro de render do MDX (componente não registrado) ou falha de carregamento do embed |
+| Painel avisa indisponível | Sessão, bloqueio ou plano: o middleware responde 401/403 e o painel oferece abrir em `/docs` |
+| Link sai do painel | Link escrito como rota do app ou externo; link de docs se escreve `/docs/...` |
+
+Leia o ponto que falhou e o consumidor real. O gate estrutural não prova conteúdo, navegação inteira ou aparência; a aparência exige abrir pelo "?" em desktop e celular. Não crie telemetria, harness ou fallback novo por rotina.
+
+O manual do Admin não é ajuda de tela: o painel mostra só `content/docs`. O botão que leva a um capítulo do manual navega a aba para o endereço de `ADMIN_MANUAL_PAGES` (`src/lib/docs/shared.ts`).

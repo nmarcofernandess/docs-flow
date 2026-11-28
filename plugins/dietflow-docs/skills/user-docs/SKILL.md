@@ -1,28 +1,32 @@
 ---
 name: user-docs
-description: "Cria, atualiza ou recenseia docs MDX de usuário do DietFlow para nutricionistas: início rápido, guia completo, jornadas, referências e ajuda contextual. Investiga o funcionamento do módulo no código antes de ensinar seu uso. Use quando o pedido ensinar o uso do produto ou atualizar páginas após mudança de módulo."
+description: "Escreve, reescreve, atualiza e revisa a ajuda do nutricionista no DietFlow: as páginas fumadocs de content/docs, inclusive a que o \"?\" de cada tela abre no painel de ajuda. Cada tópico é uma página só, com título que nomeia o assunto. Use quando uma tela mudou, quando uma página precisa ser criada, movida ou tirada, ou para medir e revisar páginas antes de integrar. Não serve para docs/ do app (dev-docs) nem para o manual do Admin (admin-docs)."
 ---
 
-# Documentação de usuário do DietFlow
+# Ajuda do nutricionista
 
-Seu público é o nutricionista que usa o produto. Não pergunte por esse público novamente. Explique conceito, tarefa, resultado e limites com os labels reais da tela, sem expor hooks, schema ou API na prosa. Para arquitetura técnica, use dietflow-docs.
+O leitor é o nutricionista no meio do atendimento. Ele abre o "?" e precisa saber em segundos se está no lugar certo e o que fazer. Não pergunte pelo público.
 
-Leia as [receitas MDX](../../assets/playbooks/documentacao-mdx.md). O quick orienta a primeira tarefa; o guia explica escolhas e aprofundamento; jornadas resolvem objetivos específicos; referências guardam fatos transversais. Se um módulo mudou, confronte essas entradas e os consumidores pertinentes. Não crie uma página para cada operação só para preencher estrutura.
+Leia antes o [axioma](../../assets/references/axioma.md). Ele resume as duas regras de que todas as outras decorrem: a página é a tela explicada a quem está nela, e o painel de ajuda é os docs abertos por cima da tela.
 
-Confira coleção, rota, metas locais/ancestrais e links. Preserve a fonte única do quick usado por site/drawer e a gramática comum dos dois renderizadores. Um componente aceito pelo guia não está automaticamente permitido no quick. Fenced Mermaid não comprova gráfico visual; use representação compatível com o destino e declare o limite quando pertinente. Não publique informação administrativa reservada na coleção de usuário.
+## A forma vigente
+
+Cada tópico de ajuda é **uma página só** (`index.mdx` da pasta do tópico): o título nomeia o assunto, a abertura conta como a tela funciona, as seções cobrem as tarefas e as regras com o porquê, e cada fato mora num lugar. A seção Guias (`content/docs/guias/`) só traz tarefas que atravessam módulos; a Referência guarda fatos de consulta de mais de um módulo, sem passo a passo. Não existe par de páginas, nem "Início rápido", nem "Guia completo". Página que sai redireciona.
+
+Essa forma é decreto (D-542) e está espelhada no app em `docs/documentacao/README.md` e no dono do painel, `docs/module-help/SISTEMA-AJUDA-CONTEXTUAL-DRAWER.md`. Mudar a forma é decisão nova pedida a quem registra os decretos, não escolha de quem escreve. Se a forma impedir o axioma numa página, aponte a divergência.
 
 ## Como trabalhar
 
-Identifique o checkout consumidor, leia suas instruções e localize os owners pelo [mapa de fontes](../../assets/references/fontes-dietflow.md). Receitas do pacote ensinam a forma; código e contratos vivos determinam os fatos. Não é necessário ler documentos exemplares externos para aprender a escrever.
+1. **Descubra antes de escrever.** Rótulos vêm da tela ou de `FIELD`/`ACTION` (`src/lib/constants/messages/fields.ts`); regras vêm do writer, do motor ou do contrato em `.context/`. Se o funcionamento não estiver claro, siga [descoberta do módulo](../../assets/playbooks/descoberta-do-modulo.md). Não escreva comportamento que não viu.
+2. **Ache o dono do fato.** `rg -n "<rótulo ou regra>" content/docs`. Se outra página já explica a regra, escreva o necessário para seguir e aponte para ela. Com delta de código, use [censo e impacto](../../assets/playbooks/censo-e-impacto.md).
+3. **Escreva** pela [anatomia e voz da página](../../assets/playbooks/pagina-de-ajuda.md): título, description, abertura, seções que respondem uma pergunta, ordem do trabalho, rótulos exatos em negrito, o vazio dito.
+4. **Monte** com o [layout fumadocs registrado no app](../../assets/playbooks/layout-fumadocs.md): só os componentes do mapa MDX, links `/docs/...` que apontam a página e nomeiam a seção, `meta.json`, `HELP_TOPICS`, `HELP_PATHS_EVER_KEPT` e `DOCS_REDIRECTS` ao criar, mover ou tirar página.
+5. **Revise** com a [revisão e o medidor](../../assets/playbooks/revisao-docs.md): `scripts/medir_docs.py` sem `FALHA`, `npm run check:module-help-docs` verde, checklist e, numa reescrita, o diff classificado contra a versão anterior.
 
-Quando precisar entender um módulo para documentá-lo, siga [descoberta do módulo](../../assets/playbooks/descoberta-do-modulo.md): parta da entrada real, reconstrua uso, regras, estados, dados e integrações, e transforme os achados em documentação para o leitor desta skill. Siga um caso concreto e diferencie mecanismo comprovado de justificativa documentada, inferência ou motivo desconhecido. Isso também vale sem docs anteriores ou delta Git. Reaproveite descoberta compatível com o recorte; não dependa de um agente externo nem peça novamente o público.
+Para ligar a ajuda de uma tela ou diagnosticar o painel, veja [ajuda contextual](../../assets/playbooks/ajuda-contextual.md). Escrever a página não autoriza mexer no painel, no embed ou no gate.
 
-Do pedido e contexto, resolva criar, atualizar, consolidar ou recensear. Examine o delta integral pertinente, preserve WIP alheio e siga owners/consumidores; use [censo e impacto](../../assets/playbooks/censo-e-impacto.md) quando houver mudança ou recenso. Um match não prova cobertura, e contagem não demonstra frescor. Não crie um registro novo se o existente basta.
+## Entregar
 
-Escreva com propósito antes do mecanismo, prosa que conecta causa e efeito, vocabulário concreto, exemplos verificáveis e limites que mudem a compreensão. Confirme labels, números, fórmulas, APIs e comandos que citar. Diferencie intenção, implementação, observação e aceite humano. Pergunte somente por informação material que não puder recuperar; não reabra público já definido pela skill ou destino.
+A aparência se confere abrindo a página em `/docs` e pelo "?" da tela, em desktop e celular, quando houver como subir o app; sem isso, declare o limite. Integração segue as regras do app. Relate páginas criadas, alteradas, movidas (com o redirect), o resultado do medidor e do gate, e o que ficou sem conferência na tela.
 
-Para gráficos, carregue [receitas Mermaid](../../assets/playbooks/diagramas-mermaid.md). Escolha pela pergunta: mapa conceitual, fluxo de tarefa, camadas, ER, requisitos/evidência, sequence opcional e state opcional. Árvore de arquivos usa texto com responsabilidades. Não obrigue todo gráfico em toda doc nem converta PlantUML globalmente. Compatibilidade de sintaxe, renderização e legibilidade são verificações distintas.
-
-Se houver ajuda contextual, carregue [extensão e diagnóstico](../../assets/playbooks/ajuda-contextual.md); autoria sozinha não autoriza implementar UI. Leia a composição e gramática dos renderizadores do checkout antes de ensinar ou alterar seu uso. Não invente wrappers, publicador, permissão, fonte de conteúdo ou gate paralelo.
-
-Confira conteúdo, navegação e referências no menor nível adequado. Não suba stack ou rode CI amplo só para confirmar texto ou links. Alterações de comportamento e publicação seguem autorização, método e gates do consumidor. Relate o que foi criado/alterado, examinado sem mudança e não comprovado; diferencie arquivo local, commit, publicação, instalação e observação.
+Na escrita EMBRAPII, a parte que conta como o módulo funciona segue as mesmas regras de voz e precisão, na anatomia da [referência EMBRAPII](../../assets/references/embrapii.md).

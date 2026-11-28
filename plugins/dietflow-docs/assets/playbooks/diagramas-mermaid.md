@@ -1,6 +1,6 @@
-# Receitas Mermaid para explicar software
+# Diagramas para explicar software: Mermaid e PlantUML
 
-Playbook autocontido de diagramas. Os exemplos são fictícios e demonstram sintaxe e escolha didática; não documentam comportamento do DietFlow. Consulte a versão do renderizador de destino antes de afirmar suporte. Fonte editável permanece junto do conteúdo; imagem exportada é derivada.
+Playbook autocontido de diagramas. Mermaid é a primeira escolha para diagrama novo; PlantUML continua válido onde a doc já o usa (seção no fim). Os exemplos são fictícios e demonstram sintaxe e escolha didática; não documentam comportamento do DietFlow. Consulte a versão do renderizador de destino antes de afirmar suporte. Fonte editável permanece junto do conteúdo; imagem exportada é derivada.
 
 ## Mapa de conceitos
 
@@ -161,3 +161,23 @@ Este é um exemplo de relações de um sistema fictício, não um resultado de t
 Antes de produzir o gráfico, escreva a pergunta e localize fatos suficientes para responder. Depois confira nós, relações, vocabulário, erros e limites; valide a sintaxe no renderizador pertinente e inspecione a imagem ao alegar legibilidade. Evite caixas com parágrafos, significados misturados, estilos por nó sem necessidade e gráficos sem conclusão didática.
 
 A integração de um viewer Markdown, site MDX e drawer são capacidades distintas. Só inserir um bloco mermaid não comprova diagrama visual. Ao alterar suporte compartilhado, respeitar os componentes e a gramática do destino e seus consumidores. Converter PlantUML apenas quando pertinente e preservando significado; esta receita não autoriza migração global.
+
+## Limites por documento
+
+No máximo três diagramas por doc e cerca de dez nós principais por diagrama. Passou disso, a doc provavelmente junta assuntos que pedem seções ou páginas próprias. O texto diz o que acontece; o diagrama mostra como as peças se ligam. Um diagrama que uma frase resolve não entra.
+
+## PlantUML em doc existente
+
+Várias docs técnicas do DietFlow já usam PlantUML. Ao editar uma delas, mantenha a linguagem do arquivo; não converta por gosto. Escolha pelo mesmo critério: componente para topologia estática, sequence para ordem entre atores, activity para decisão, state para o ciclo de vida de um objeto. As docs atuais costumam abrir com `skinparam backgroundColor #F8F6F1` e `skinparam defaultFontName "Source Sans 3"`; siga o arquivo vizinho.
+
+Valide renderizando, quando o `plantuml` estiver disponível, numa pasta de rascunho fora do repositório:
+
+```bash
+mkdir -p <rascunho>/plantuml && cd <rascunho>/plantuml
+awk '/^```plantuml/,/^```$/' <doc.md> > todos.txt
+awk '/@startuml/{n++; f="d" n ".puml"} f{print > f} /@enduml/{f=""}' todos.txt
+for f in d*.puml; do plantuml -tsvg "$f"; done
+ls -la *.svg
+```
+
+SVG vazio ou erro no stderr é sintaxe quebrada. SVG gerado ainda precisa ser aberto para conferir sentido e legibilidade. Sem a ferramenta no host, declare que a renderização não foi conferida.

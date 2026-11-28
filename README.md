@@ -1,28 +1,29 @@
 # DietFlow Docs
 
-Plugin público de documentação do DietFlow para Codex, Claude Code e Cursor. Três skills distinguem o leitor; cada uma cria, atualiza, consolida ou recenseia conforme o pedido. Não há servidor MCP, conexão ao banco ou código de execução do aplicativo.
+Plugin público de documentação do DietFlow para Codex, Claude Code e Cursor. Uma porta de entrada, `dietflow-docs`, lê o pedido, decide o público e encaminha para a skill dele; pedido misto é dividido por público, reaproveitando a leitura sem misturar destinos. Não há servidor MCP, conexão ao banco ou código de execução do aplicativo.
 
-| Skill | Público | Exemplo de pedido |
-|---|---|---|
-| dietflow-docs | Desenvolvimento | Explique a arquitetura de importação deste módulo |
-| user-docs | Nutricionista | Atualize quick e guia desta mudança |
-| admin-docs | Operador administrativo | Documente alcance e recuperação desta operação |
+| Skill | Público | Destino no app | Exemplo de pedido |
+|---|---|---|---|
+| dietflow-docs | Qualquer | Encaminha | Documente a mudança da Prescrição para quem precisar |
+| dev-docs | Desenvolvimento | `docs/<tema>/`, README do owner, `.context/*.yaml` | Consolide as três docs de migration numa canônica |
+| user-docs | Nutricionista | `content/docs` (site e painel de ajuda) | Atualize a página de ajuda do Cálculo depois desta mudança |
+| admin-docs | Operador do Admin | `content/admin-docs` (`/admin-manual`) | Escreva o capítulo de Pagamentos do manual |
 
-As receitas próprias ensinam prosa causal, árvores de arquivos, camadas, fluxos, exemplos rastreáveis e Mermaid. Os contratos e o código do checkout consumidor determinam os fatos. Pedidos mistos podem produzir páginas para vários públicos, reaproveitando leitura sem misturar destinos. Perguntas só quando o contexto não resolver uma ambiguidade material.
+`dev-docs` escreve a doc canônica no repositório do app, nunca em repositório pessoal ou pasta ignorada, e segue o `docs/README.md`, o manifest e o `CLAUDE.md` do checkout. `user-docs` e `admin-docs` aplicam a forma vigente: cada tópico é uma página só, com título que nomeia o assunto, sem par Início rápido + Guia completo; página que sai redireciona; capítulo sem conteúdo não aparece na navegação. As duas usam o layout fumadocs que o app registra e o medidor `scripts/medir_docs.py`.
 
 ## Instalação
 
-Use uma versão publicada. A versão atual é v0.1.2.
+Use uma versão publicada. A versão atual é v0.2.0.
 
 ### Codex
 
 ```sh
-codex plugin marketplace add nmarcofernandess/dietflow-docs --ref v0.1.2
+codex plugin marketplace add nmarcofernandess/dietflow-docs --ref v0.2.0
 codex plugin add dietflow-docs@dietflow-docs
 codex plugin list --marketplace dietflow-docs --json
 ```
 
-Inicie uma sessão nova para conferir descoberta das três skills. Ao migrar de uma skill global com o mesmo nome, selecione explicitamente a entrada do plugin e só desative a antiga depois de conferir a candidata.
+Inicie uma sessão nova para conferir a descoberta das quatro skills. Ao migrar de uma skill global com o mesmo nome (por exemplo, uma `dietflow-docs` antiga de doc técnica, hoje substituída por `dev-docs`), selecione explicitamente a entrada do plugin e só desative a antiga depois de conferir a candidata.
 
 ### Claude Code
 
@@ -31,7 +32,14 @@ Inicie uma sessão nova para conferir descoberta das três skills. Ao migrar de 
 /plugin install dietflow-docs@dietflow-docs
 ```
 
-A distribuição usa o marketplace Claude na raiz e o manifest do pacote. Confira a versão instalada pelo host; cadastro de uma origem Git não prova qual versão está em uso.
+Para atualizar uma instalação existente, no shell:
+
+```sh
+claude plugin marketplace update dietflow-docs
+claude plugin update dietflow-docs@dietflow-docs
+```
+
+Reinicie a sessão para aplicar. A distribuição usa o marketplace Claude na raiz e o manifest do pacote. Confira a versão instalada pelo host; cadastro de uma origem Git não prova qual versão está em uso.
 
 ### Cursor
 
@@ -39,19 +47,19 @@ Em Customize, escolha **From GitHub Repository**, informe `https://github.com/nm
 
 ### Outros hosts
 
-As skills estão em `plugins/dietflow-docs/skills`; os assets relativos também precisam acompanhar a instalação. Um manifest portátil Agent Plugins 1.0 está em `plugins/dietflow-docs/plugin.json`. Não copie apenas SKILL.md: cada skill usa `../../assets/`. Compatibilidade efetiva depende do formato suportado pelo host.
+As skills estão em `plugins/dietflow-docs/skills`; os assets relativos também precisam acompanhar a instalação. Um manifest portátil Agent Plugins 1.0 está em `plugins/dietflow-docs/plugin.json`. Não copie apenas SKILL.md: cada skill usa `../../assets/` e o medidor fica em `../../scripts/`. Compatibilidade efetiva depende do formato suportado pelo host.
 
 ## Receitas e autoridade
 
-- [Descoberta do módulo](plugins/dietflow-docs/assets/playbooks/descoberta-do-modulo.md): investigação de uso, regras, estados, dados e integrações, seguida de escrita por público.
-- [Receitas técnicas](plugins/dietflow-docs/assets/playbooks/documentacao-tecnica.md): propósito, famílias, código, camadas, persistência, exemplos e limites.
-- [Receitas MDX](plugins/dietflow-docs/assets/playbooks/documentacao-mdx.md): quick, guia, jornada e operação admin.
-- [Censo e impacto](plugins/dietflow-docs/assets/playbooks/censo-e-impacto.md): seleção por tema/WIP/branch sem prometer cobertura automática.
-- [Mermaid](plugins/dietflow-docs/assets/playbooks/diagramas-mermaid.md): mapa conceitual, fluxo, camadas, ER, requisitos, sequência e lifecycle opcionais.
-- [Ajuda contextual](plugins/dietflow-docs/assets/playbooks/ajuda-contextual.md): extensão autorizada e diagnóstico no owner existente.
-- [Mapa de fontes](plugins/dietflow-docs/assets/references/fontes-dietflow.md): entradas relativas ao checkout e tratamento de divergência.
+- [Axioma](plugins/dietflow-docs/assets/references/axioma.md): a página é a tela explicada a quem está nela; o painel de ajuda é os docs abertos por cima da tela.
+- [Descoberta do módulo](plugins/dietflow-docs/assets/playbooks/descoberta-do-modulo.md) e [censo e impacto](plugins/dietflow-docs/assets/playbooks/censo-e-impacto.md): investigação pelo código e seleção das páginas afetadas, para os três públicos.
+- [Receitas técnicas](plugins/dietflow-docs/assets/playbooks/documentacao-tecnica.md) e [destino e consolidação](plugins/dietflow-docs/assets/playbooks/destino-tecnico.md): forma, destino, nomes e absorção de documentos na doc técnica.
+- [Diagramas](plugins/dietflow-docs/assets/playbooks/diagramas-mermaid.md): Mermaid para diagrama novo, PlantUML onde a doc já o usa, com validação.
+- [Anatomia e voz](plugins/dietflow-docs/assets/playbooks/pagina-de-ajuda.md), [layout fumadocs](plugins/dietflow-docs/assets/playbooks/layout-fumadocs.md) e [revisão](plugins/dietflow-docs/assets/playbooks/revisao-docs.md): a página de ajuda e do manual, com exemplos bons e ruins tirados das versões reais.
+- [Ajuda contextual](plugins/dietflow-docs/assets/playbooks/ajuda-contextual.md) e [manual do Admin](plugins/dietflow-docs/assets/playbooks/manual-admin.md): o "?" e o painel; destino protegido, régua da operação e endereços do manual.
+- [Mapa de fontes](plugins/dietflow-docs/assets/references/fontes-dietflow.md), [EMBRAPII](plugins/dietflow-docs/assets/references/embrapii.md) e [origem das regras](plugins/dietflow-docs/assets/references/origem-das-regras.md).
 
-Admin-docs só publica em destino protegido comprovado. Quando faltar infraestrutura, produz rascunho fora de coleções compiladas. Não implementa guard/rota por consequência de autoria. Mermaid no pacote não comprova suporte visual no MDX/drawer. Diagramas existentes corretos não são convertidos em massa.
+Os contratos do checkout prevalecem sobre o pacote: o dono do painel (`docs/module-help/SISTEMA-AJUDA-CONTEXTUAL-DRAWER.md`), `docs/documentacao/README.md`, o gate `check:module-help-docs` e os decretos registrados. Admin só publica em destino protegido comprovado; sem ele, produz rascunho fora de coleções compiladas. Autoria não implementa guard, rota, painel ou gate por consequência. O medidor é heurística: `FALHA` é regra objetiva, `AVISO` pede leitura.
 
 ## Atualização e recuperação
 
@@ -61,7 +69,7 @@ Para substituir skills antigas, mantenha backup fora dos diretórios de descober
 
 ## Manutenção e distribuição
 
-Versão atual 0.1.2. Os três catálogos e quatro manifests do pacote devem manter identidade/versão coerentes. Preserve links relativos e empacote assets com as skills. Publique tag e arquivos da release após conferir o conteúdo. Source público e release não comprovam instalação, execução em cada host ou qualidade de todas as docs do consumidor. Resultados efetivamente observados ficam em [Verificação](VERIFICATION.md).
+Versão atual 0.2.0. Os três catálogos e quatro manifests do pacote devem manter identidade/versão coerentes. Preserve links relativos e empacote assets e `scripts/` com as skills. Publique tag e arquivos da release após conferir o conteúdo. Source público e release não comprovam instalação, execução em cada host ou qualidade de todas as docs do consumidor. Resultados efetivamente observados ficam em [Verificação](VERIFICATION.md).
 
 ## Licença
 

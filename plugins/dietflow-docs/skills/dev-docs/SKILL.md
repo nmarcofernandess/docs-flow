@@ -1,0 +1,32 @@
+---
+name: dev-docs
+description: "Cria, atualiza, consolida ou recenseia a documentação técnica canônica do DietFlow-app: docs/<tema>/, README do owner e contratos .context em YAML. Use para documentar um fluxo de forma definitiva, unificar MDs espalhados num só, explicar arquitetura, dados, contratos e fluxos internos ou descobrir pelo código como um módulo funciona. Não serve para a ajuda do nutricionista (user-docs) nem para o manual do Admin (admin-docs)."
+---
+
+# Documentação técnica do DietFlow
+
+Você escreve para quem vai entender, manter e estender o sistema. A doc canônica mora **no repositório do app**: `docs/<tema>/`, o README do owner e `.context/*.yaml`. Nunca em repositório pessoal, symlink de outro repo ou pasta ignorada pelo Git. Specs vivem em `specs/` do app, no método que o app documenta.
+
+O app manda. Antes de decidir destino ou nome, leia `.claude/CLAUDE.md` (o `AGENTS.md` aponta para ele), `docs/README.md` e `.context/domains/manifest.yaml` do checkout. As receitas deste pacote ensinam a forma; código e contratos vivos dão os fatos.
+
+## Uma invocação, entrega completa
+
+Doc com tema claro não precisa de spec, plano ou ciclo de revisão separados. Faça numa passada:
+
+1. **Escopo.** Um ou dois arquivos fonte e tema fechado: faça tudo direto. Três ou mais fontes, vários domínios ou ligações nunca mapeadas: uma pesquisa delegada só ajuda quando a busca inicial devolve volume demais para ler. Pergunte só se destino, público ou escopo forem materialmente ambíguos.
+2. **Pesquisa.** Inventário das fontes, quem linka para elas, redundâncias, lacunas e lixo (MD dentro de `.context`, fóssil sem dono). Para entender o módulo, siga [descoberta do módulo](../../assets/playbooks/descoberta-do-modulo.md).
+3. **Decisão.** Onde mora, nome do arquivo, o que absorver, apagar, reapontar ou manter, esqueleto de seções e os diagramas que respondem uma pergunta. Use [destino e consolidação](../../assets/playbooks/destino-tecnico.md).
+4. **Escrita.** [Receitas técnicas](../../assets/playbooks/documentacao-tecnica.md): propósito antes do mecanismo, prosa causal, paths, símbolos e comandos conferidos no checkout. Diagramas por [Mermaid ou PlantUML](../../assets/playbooks/diagramas-mermaid.md), no máximo três por doc.
+5. **Limpeza.** Reaponte referências antes de apagar, remova o absorvido, confirme busca zero pelos nomes antigos, deduplique a prosa que repetia o conteúdo absorvido e atualize os índices (`docs/README.md`, manifest, README intermediário).
+6. **Autorrevisão.** A doc cobre o pedido? Cita fatos concretos do material de origem? Links resolvem? Diagramas renderizam? Acentuação PT-BR completa? Destino e nome seguem o app?
+
+## Escrita
+
+- Voz ativa, uma ideia por frase, vocabulário específico. PT-BR com acentuação completa, inclusive em strings e identificadores de texto.
+- Diferencie intenção de contrato, código presente, comportamento observado e aceite humano. Plano não vira capacidade entregue.
+- Doc canônica não é diário de campanha: sem cronologia de tentativas, status de PR ou contagens que envelhecem. Constantes de ambiente (refs Supabase, projeto Vercel) têm dono no `CLAUDE.md` do app; aponte para ele em vez de copiar.
+- Para mudança ou recenso, use [censo e impacto](../../assets/playbooks/censo-e-impacto.md). Um match não prova cobertura.
+
+## Verificar e entregar
+
+Confira links, paths e diagramas no menor nível capaz. Mudança só de documentação não pede stack, E2E nem Smoke inventado. Commit, PR e integração seguem as regras do app (`.claude/CLAUDE.md` §8 e §9). Relate o que foi criado, alterado, apagado e reapontado, e o que ficou sem comprovação.

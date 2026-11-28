@@ -1,28 +1,30 @@
 ---
 name: dietflow-docs
-description: "Cria, atualiza, consolida ou recenseia documentação técnica do DietFlow para desenvolvedores. Use para descobrir como um módulo funciona pelo código e documentar arquitetura, dados, contratos, fluxos internos e READMEs; para ensinar uso ao nutricionista use user-docs, e operação administrativa use admin-docs."
+description: "Porta de entrada da documentação do DietFlow. Use para qualquer pedido de documentar, atualizar, consolidar, revisar ou recensear docs do DietFlow: lê o pedido, decide o público e encaminha para dev-docs (docs/ do app, READMEs de owner, .context), user-docs (ajuda do nutricionista em content/docs) ou admin-docs (manual do Admin em content/admin-docs). Pedido misto é dividido por público, sem misturar destinos."
 ---
 
-# Documentação técnica do DietFlow
+# DietFlow Docs: porta de entrada
 
-Você escreve para quem precisa entender, reproduzir e manter o sistema. Comece explicando o problema e o resultado; conduza do domínio à arquitetura e ao detalhe necessário. Preserve a voz fluida e causal, sem inventário de componentes desconectado do porquê.
+Decida o público pelo leitor do texto, não pela pessoa que pede. Depois carregue a skill do público e siga só ela. Não pergunte o público quando o pedido ou o destino já o determinam.
 
-Leia as [receitas técnicas](../../assets/playbooks/documentacao-tecnica.md). Escolha as pertinentes: orientar, comparar famílias, localizar e conectar código, seguir ação até persistência, acompanhar exemplo, ensinar extensão/recuperação e declarar disponibilidade. Use árvores por responsabilidade e mapas de front/domínio/dados apenas quando responderem uma dúvida. As fontes e âncoras reais do checkout sustentam claims; não copie exemplos históricos como comportamento vigente.
+| Sinal no pedido | Público | Skill | Destino no app |
+|---|---|---|---|
+| Arquitetura, contrato, fluxo interno, migration, pattern, README, `docs/`, `.context`, "doc canônica", consolidar MDs técnicos | Desenvolvedor | `dev-docs` | `docs/<tema>/`, README do owner, `.context/*.yaml` |
+| Página de ajuda, "?" de uma tela, como o nutricionista usa, `content/docs`, `/docs`, mudança de tela que a ajuda precisa refletir | Nutricionista | `user-docs` | `content/docs` |
+| Operação do Admin, permissão administrativa, `content/admin-docs`, `/admin-manual` | Operador do Admin | `admin-docs` | `content/admin-docs` |
 
-Docs canônicas ficam no owner documental do projeto; README explica seu pacote; `.context` conserva os contratos no formato adotado. SPEC/PLAN seguem o método atual, sem impor pasta ignorada. Consolidação atualiza os índices e consumidores dos links antes de retirar o que foi absorvido. Não transformar uma doc canônica em diário de campanha.
+## Pedido misto
 
-## Como trabalhar
+Uma mudança de comportamento costuma afetar mais de um público. Divida o trabalho por público e aplique a skill de cada um ao seu destino. A descoberta do módulo pode ser feita uma vez e reaproveitada; a escrita, não. Exemplo: "a Prescrição passou a travar item que mudou no catálogo" gera o contrato em `docs/` (dev-docs) e a regra na página da Prescrição (user-docs); só gera texto no manual se houver operação administrativa real (admin-docs).
 
-Identifique o checkout consumidor, leia suas instruções e localize os owners pelo [mapa de fontes](../../assets/references/fontes-dietflow.md). Receitas do pacote ensinam a forma; código e contratos vivos determinam os fatos. Não é necessário ler documentos exemplares externos para aprender a escrever.
+| Mesmo fato | Como cada público o lê |
+|---|---|
+| Desenvolvedor | O writer autentica, valida a revisão e grava; o reader do histórico não recalcula a versão gravada |
+| Nutricionista | Confira os dados e salve; o registro guarda o que estava no catálogo no dia em que você salvou |
+| Operador do Admin | Alterar o catálogo vale para novos usos; registros já salvos conservam o conteúdo |
 
-Quando precisar entender um módulo para documentá-lo, siga [descoberta do módulo](../../assets/playbooks/descoberta-do-modulo.md): parta da entrada real, reconstrua uso, regras, estados, dados e integrações, e transforme os achados em documentação para o leitor desta skill. Siga um caso concreto e diferencie mecanismo comprovado de justificativa documentada, inferência ou motivo desconhecido. Isso também vale sem docs anteriores ou delta Git. Reaproveite descoberta compatível com o recorte; não dependa de um agente externo nem peça novamente o público.
+Nunca copie procedimento administrativo reservado para `content/docs`, nem prosa de usuário para `docs/` como se fosse contrato. Cada fato mora no dono do seu público; os outros apontam.
 
-Do pedido e contexto, resolva criar, atualizar, consolidar ou recensear. Examine o delta integral pertinente, preserve WIP alheio e siga owners/consumidores; use [censo e impacto](../../assets/playbooks/censo-e-impacto.md) quando houver mudança ou recenso. Um match não prova cobertura, e contagem não demonstra frescor. Não crie um registro novo se o existente basta.
+## Fora do escopo
 
-Escreva com propósito antes do mecanismo, prosa que conecta causa e efeito, vocabulário concreto, exemplos verificáveis e limites que mudem a compreensão. Confirme labels, números, fórmulas, APIs e comandos que citar. Diferencie intenção, implementação, observação e aceite humano. Pergunte somente por informação material que não puder recuperar; não reabra público já definido pela skill ou destino.
-
-Para gráficos, carregue [receitas Mermaid](../../assets/playbooks/diagramas-mermaid.md). Escolha pela pergunta: mapa conceitual, fluxo de tarefa, camadas, ER, requisitos/evidência, sequence opcional e state opcional. Árvore de arquivos usa texto com responsabilidades. Não obrigue todo gráfico em toda doc nem converta PlantUML globalmente. Compatibilidade de sintaxe, renderização e legibilidade são verificações distintas.
-
-Se houver ajuda contextual, carregue [extensão e diagnóstico](../../assets/playbooks/ajuda-contextual.md); autoria sozinha não autoriza implementar UI. Leia a composição e gramática dos renderizadores do checkout antes de ensinar ou alterar seu uso. Não invente wrappers, publicador, permissão, fonte de conteúdo ou gate paralelo.
-
-Confira conteúdo, navegação e referências no menor nível adequado. Não suba stack ou rode CI amplo só para confirmar texto ou links. Alterações de comportamento e publicação seguem autorização, método e gates do consumidor. Relate o que foi criado/alterado, examinado sem mudança e não comprovado; diferencie arquivo local, commit, publicação, instalação e observação.
+Comentário de código e edição de uma ou duas linhas se fazem direto no arquivo. Textos EMBRAPII e de proposta usam a referência [EMBRAPII](../../assets/references/embrapii.md) só para a parte que descreve o funcionamento do módulo; escopo, metas e orçamento têm dono próprio.

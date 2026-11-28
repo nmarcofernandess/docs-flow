@@ -61,11 +61,11 @@ Transforme os achados em conteúdo útil, em vez de publicar o relatório de inv
 
 | Entrada | O que produzir com a descoberta |
 |---|---|
-| `dietflow-docs` | Propósito, arquitetura, responsabilidades, contratos, caminho de leitura/escrita, lifecycle, extensão e recuperação. Use fontes e símbolos reais; escolha árvores, camadas ou outros diagramas pelas relações encontradas. |
-| `user-docs` | Conceito, acesso, tarefa, escolhas, resultado, limites e retomada em linguagem de nutricionista. O quick permite começar; o guia aprofunda as decisões. Internals usados para verificar os fatos não entram como jargão no manual. |
+| `dev-docs` | Propósito, arquitetura, responsabilidades, contratos, caminho de leitura/escrita, lifecycle, extensão e recuperação. Use fontes e símbolos reais; escolha árvores, camadas ou outros diagramas pelas relações encontradas. |
+| `user-docs` | Conceito, acesso, tarefa, escolhas, resultado, limites e retomada em linguagem de nutricionista. Uma página por tópico: a abertura conta o funcionamento, as seções cobrem tarefas e regras com o porquê. Internals usados para verificar os fatos não entram como jargão no manual. |
 | `admin-docs` | Conceito da operação, responsabilidade, escopo, permissão, confirmação, efeitos e recuperação. Use somente destino protegido comprovado ou o rascunho previsto na skill; descobrir uma função administrativa não autoriza publicá-la na ajuda de usuário. |
 
-Use as receitas técnicas ou MDX da skill para compor as páginas. Quando já houver conteúdo, aplique também [censo e impacto](censo-e-impacto.md) para selecionar quick, guia, jornadas, referências e índices que precisam mudar. A escolha entre criar e atualizar vem do conteúdo encontrado, sem exigir que o usuário decida o número de páginas ou confirme novamente o público.
+Use as receitas técnicas ou a [anatomia da página](pagina-de-ajuda.md) para compor. Quando já houver conteúdo, aplique também [censo e impacto](censo-e-impacto.md) para selecionar as páginas, guias, referências e índices que precisam mudar. A escolha entre criar e atualizar vem do conteúdo encontrado, sem exigir que o usuário decida o número de páginas ou confirme novamente o público.
 
 **Exemplo fictício:** no módulo Propostas, a tela mostra “Salvar rascunho” e “Enviar”. A leitura revela que salvar persiste uma proposta ainda não publicada; enviar exige uma confirmação e um writer autorizado, e outro reader decide o que o destinatário recebe. A doc de usuário ensina preparar, salvar e enviar; a técnica explica writer, autorização, transição e reader; a de admin descreve a intervenção administrativa somente se ela existir. Não conclua que salvar já enviou nem invente um comando de admin equivalente.
 

@@ -6,8 +6,8 @@
   "plugins": [
     {
       "name": "dietflow-docs",
-      "version": "0.1.2",
-      "description": "Documentação técnica, de usuário e de admin do DietFlow, com receitas próprias e fontes verificadas.",
+      "version": "0.2.0",
+      "description": "Porta única DietFlow Docs: encaminha para Dev Docs (docs/ do app), User Docs (ajuda do nutricionista, uma página por tópico) e Admin Docs (manual do Admin), com receitas, layout fumadocs e medidor.",
       "source": {
         "source": "local",
         "path": "./plugins/dietflow-docs"

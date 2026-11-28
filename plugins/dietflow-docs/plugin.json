@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "dietflow-docs",
-  "version": "0.1.2",
-  "description": "Documentação técnica, de usuário e de admin do DietFlow, com receitas próprias e fontes verificadas.",
+  "version": "0.2.0",
+  "description": "Porta única DietFlow Docs: encaminha para Dev Docs (docs/ do app), User Docs (ajuda do nutricionista, uma página por tópico) e Admin Docs (manual do Admin), com receitas, layout fumadocs e medidor.",
   "author": {
     "name": "Marco Antonio",
     "url": "https://github.com/nmarcofernandess"
@@ -13,6 +13,7 @@
     "documentation",
     "dietflow",
     "mdx",
+    "fumadocs",
     "mermaid",
     "agent-skills"
   ],
@@ -20,8 +21,8 @@
     "com.openai": {
       "interface": {
         "displayName": "DietFlow Docs",
-        "shortDescription": "Docs por público e contexto",
-        "longDescription": "Documentação técnica, de usuário e de admin do DietFlow, com receitas próprias e fontes verificadas.",
+        "shortDescription": "Dev, User e Admin Docs numa porta só",
+        "longDescription": "Porta única DietFlow Docs: encaminha para Dev Docs (docs/ do app), User Docs (ajuda do nutricionista, uma página por tópico) e Admin Docs (manual do Admin), com receitas, layout fumadocs e medidor.",
         "developerName": "Marco Antonio",
         "category": "Productivity",
         "capabilities": [
@@ -29,9 +30,9 @@
           "Review"
         ],
         "defaultPrompt": [
-          "Documente a arquitetura deste módulo do DietFlow.",
-          "Atualize a ajuda MDX deste módulo para o nutricionista.",
-          "Escreva a orientação de admin desta operação."
+          "Documente este fluxo do DietFlow em docs/ como doc canônica.",
+          "Atualize a página de ajuda desta tela para o nutricionista.",
+          "Escreva o capítulo do manual do Admin desta operação."
         ]
       }
     }

@@ -1,6 +1,10 @@
-# Verificação da distribuição 0.1.1
+# Verificação da distribuição
 
-## Fonte e pacote
+Registro por versão do que foi efetivamente conferido. As seções mais antigas descrevem as releases anteriores e não são refeitas a cada versão.
+
+## 0.1.1
+
+### Fonte e pacote
 
 - Identidade/versão coerentes nos três catálogos e quatro manifests do pacote.
 - Três skills com nome/frontmatter correspondentes ao diretório; assets e links relativos resolvidos.
@@ -8,7 +12,7 @@
 - `claude plugin validate` aprovou marketplace e pacote. A verificação adicional de directory submission aponta ausência de ícone; o repo não foi submetido a diretório público de fornecedor.
 - Sete exemplos Mermaid renderizados sem erro com Mermaid CLI 11.12.0 e Chrome local; as sete imagens foram abertas para inspeção. Fluxo, camadas, mapa, ER, sequence, state e requisitos apresentaram conteúdo sem corte no recorte inspecionado. Isso não prova renderização no MDX/drawer.
 
-## Limites
+### Limites
 
 O formato Cursor acompanha marketplace/manifest oficiais e o layout Superflow. Não houve execução no Cursor, que não está disponível como CLI neste host. Validação Claude de manifest não é exercício de suas skills em uma sessão Claude. Instalação/discovery Codex e migração são observações locais registradas nas notas da release; não presumir que outras máquinas já instalaram o plugin.
 
@@ -25,3 +29,13 @@ As três skills passaram no quick_validate do skill-creator (PyYAML vendorizado 
 A seção de como/por quê foi elaborada após leitura das skills Pstack how/why v0.9.133, templates de exploração/explicação e guia de evidência. A receita incorpora os padrões com redação própria e referências de elaboração, sem depender desses arquivos ou adotar sua orquestração. A revisão por leitura distinguiu mecanismo, motivo histórico e orientação prática por público; não houve exercício de investigação histórica nem execução das skills Pstack.
 
 A release v0.1.2 foi publicada a partir do commit 71ea334609f6f7faec33414ed6a617a4bda766db com ZIP, source.tar.gz e SHA256SUMS. O ZIP baixado da release conferiu com o checksum publicado. Os 22 links relativos do pacote isolado foram resolvidos. A instalação Codex local foi substituída pelo CLI suportado, mantendo o marketplace e avançando sua tag para v0.1.2; os 15 arquivos do cache coincidiram byte a byte com o ZIP da release. O plugin existente na conta pessoal foi atualizado para 0.1.2, preservando identidade, escopo privado, apresentação e prompts. Os 15 arquivos salvos foram lidos de volta e conferidos (JSON por equivalência estrutural, Markdown por conteúdo exato). Isso verifica distribuição e conteúdo recebido; não comprova execução editorial em sessão nova nem atualização automática da conta pelo Git.
+
+## Atualização 0.2.0 — porta única e três públicos
+
+**Fonte e pacote.** Quatro skills (`dietflow-docs`, `dev-docs`, `user-docs`, `admin-docs`) com `name` igual ao diretório e frontmatter válido. Os três catálogos e os quatro manifests concordam em 0.2.0. Os 46 links relativos do repositório resolvem; blocos de código balanceados; nenhum caminho absoluto de máquina, referência a repositório pessoal, ref de banco ou e-mail no conteúdo distribuído. `claude plugin validate` (Claude Code 2.1.332) aprovou o marketplace na raiz, o pacote e o diretório de skills; permanece o aviso de ícone para submissão a diretório, fora desta versão.
+
+**Conferência contra o app.** As regras de destino técnico, forma da página, layout e painel foram conferidas por leitura contra `origin/dev` do DietFlow-app em 28/11/2026 (`e94cc1fd1f`): `.claude/CLAUDE.md`, `docs/README.md`, `.context/domains/manifest.yaml`, `docs/documentacao/README.md`, `docs/module-help/SISTEMA-AJUDA-CONTEXTUAL-DRAWER.md`, `src/components/docs/mdx-components.tsx`, `src/lib/docs/redirects.ts`, `src/lib/docs/shared.ts`, `scripts/check-module-help-docs.ts`, a rota `/admin-manual` e a spec 168. Constatado nessa leitura: `content/docs` já está em página única com os `guia-completo` em `DOCS_REDIRECTS`; o manual Admin ainda tem pares e oito capítulos "Em preparação."; `/admin-manual` não tem redirect próprio; o gate confere que o link abre página, não que a âncora existe. Os exemplos de revisão EMBRAPII vêm do histórico do `dietflow-pdi` (leitura, sem edição).
+
+**Medidor.** `scripts/medir_docs.py` rodou sobre `content/` exportado de `origin/dev`: 66 páginas, 45 com `FALHA` (38 de `content/docs` com 18; 28 de `content/admin-docs` com 27), incluindo 9 `PAGINA_DE_FUNCAO` e 8 `SEM_CONTEUDO` no manual. Uma página fictícia escrita pela anatomia passou sem achado; sem argumentos o script sai com 2 e imprime o uso. É medição heurística, não certificado do texto.
+
+**Limites.** Não houve exercício das skills em sessão nova, instalação Codex (CLI ausente neste host) nem execução no Cursor. Nenhuma página do app foi reescrita nem o gate do app foi rodado nesta versão.
