@@ -13,7 +13,7 @@ Plugin público de documentação do DietFlow para Codex, Claude Code e Cursor. 
 
 ## Instalação
 
-A instalação acompanha o `main`: a versão publicada é a do `main` (hoje 0.2.0). Não há tag para escolher.
+O plugin publicado é o `main`.
 
 ### Codex
 
@@ -63,13 +63,13 @@ Os contratos do checkout prevalecem sobre o pacote: o dono do painel (`docs/modu
 
 ## Atualização e recuperação
 
-Atualizar é buscar o `main` de novo: no Claude Code, `/plugin marketplace update dietflow-docs`; no Codex, atualize o marketplace `dietflow-docs` e reinstale `dietflow-docs@dietflow-docs`. Quem cadastrou antes com `--ref v0.1.x` remove o cadastro e cadastra de novo sem `--ref`. Preserve outros plugins.
+O host puxa o `main` de novo: `/plugin marketplace update dietflow-docs` no Claude Code; atualizar o marketplace no Codex.
 
 Para substituir skills antigas, mantenha backup fora dos diretórios de descoberta, com inventário dos caminhos de origem. Depois da conferência da candidata, desative somente as substituídas. Em rollback, retire o plugin candidato antes de restaurar uma skill global homônima e confira a descoberta em sessão nova.
 
 ## Manutenção e distribuição
 
-Versão atual 0.2.0. Os três catálogos e quatro manifests do pacote devem manter identidade/versão coerentes. Preserve links relativos e empacote assets e `scripts/` com as skills. Publicar é enviar ao `main` depois de conferir o conteúdo e subir a versão nos manifests; tag não faz parte do fluxo. Source público e release não comprovam instalação, execução em cada host ou qualidade de todas as docs do consumidor. Resultados efetivamente observados ficam em [Verificação](VERIFICATION.md).
+Versão atual 0.2.0. Os três catálogos e quatro manifests do pacote devem manter identidade/versão coerentes. Preserve links relativos e empacote assets e `scripts/` com as skills. Publicar é fazer merge no `main`. Source público e release não comprovam instalação, execução em cada host ou qualidade de todas as docs do consumidor. Resultados efetivamente observados ficam em [Verificação](VERIFICATION.md).
 
 ## Licença
 
