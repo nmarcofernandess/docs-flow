@@ -13,12 +13,12 @@ Plugin público de documentação do DietFlow para Codex, Claude Code e Cursor. 
 
 ## Instalação
 
-Use uma versão publicada. A versão atual é v0.2.0.
+A instalação acompanha o `main`: a versão publicada é a do `main` (hoje 0.2.0). Não há tag para escolher.
 
 ### Codex
 
 ```sh
-codex plugin marketplace add nmarcofernandess/dietflow-docs --ref v0.2.0
+codex plugin marketplace add nmarcofernandess/dietflow-docs
 codex plugin add dietflow-docs@dietflow-docs
 codex plugin list --marketplace dietflow-docs --json
 ```
@@ -63,13 +63,13 @@ Os contratos do checkout prevalecem sobre o pacote: o dono do painel (`docs/modu
 
 ## Atualização e recuperação
 
-Registre origem, tag e versão consumida antes de atualizar. No Codex, remova somente `dietflow-docs@dietflow-docs` e o cadastro `dietflow-docs`, cadastre a nova tag e reinstale. Atualizar uma origem pinada a uma tag não equivale a escolher outra release. Se falhar, retire a candidata e reinstale a tag anterior. Preserve outros plugins.
+Atualizar é buscar o `main` de novo: no Claude Code, `/plugin marketplace update dietflow-docs`; no Codex, atualize o marketplace `dietflow-docs` e reinstale `dietflow-docs@dietflow-docs`. Quem cadastrou antes com `--ref v0.1.x` remove o cadastro e cadastra de novo sem `--ref`. Preserve outros plugins.
 
 Para substituir skills antigas, mantenha backup fora dos diretórios de descoberta, com inventário dos caminhos de origem. Depois da conferência da candidata, desative somente as substituídas. Em rollback, retire o plugin candidato antes de restaurar uma skill global homônima e confira a descoberta em sessão nova.
 
 ## Manutenção e distribuição
 
-Versão atual 0.2.0. Os três catálogos e quatro manifests do pacote devem manter identidade/versão coerentes. Preserve links relativos e empacote assets e `scripts/` com as skills. Publique tag e arquivos da release após conferir o conteúdo. Source público e release não comprovam instalação, execução em cada host ou qualidade de todas as docs do consumidor. Resultados efetivamente observados ficam em [Verificação](VERIFICATION.md).
+Versão atual 0.2.0. Os três catálogos e quatro manifests do pacote devem manter identidade/versão coerentes. Preserve links relativos e empacote assets e `scripts/` com as skills. Publicar é enviar ao `main` depois de conferir o conteúdo e subir a versão nos manifests; tag não faz parte do fluxo. Source público e release não comprovam instalação, execução em cada host ou qualidade de todas as docs do consumidor. Resultados efetivamente observados ficam em [Verificação](VERIFICATION.md).
 
 ## Licença
 
