@@ -39,3 +39,11 @@ A release v0.1.2 foi publicada a partir do commit 71ea334609f6f7faec33414ed6a617
 **Medidor.** `scripts/medir_docs.py` rodou sobre `content/` exportado de `origin/dev`: 66 páginas, 45 com `FALHA` (38 de `content/docs` com 18; 28 de `content/admin-docs` com 27), incluindo 9 `PAGINA_DE_FUNCAO` e 8 `SEM_CONTEUDO` no manual. Uma página fictícia escrita pela anatomia passou sem achado; sem argumentos o script sai com 2 e imprime o uso. É medição heurística, não certificado do texto.
 
 **Limites.** Não houve exercício das skills em sessão nova, instalação Codex (CLI ausente neste host) nem execução no Cursor. Nenhuma página do app foi reescrita nem o gate do app foi rodado nesta versão.
+
+## Atualização 0.4.0 — visual card sob demanda
+
+**Fonte e pacote.** São cinco skills. A nova `visual-card` tem `name` igual ao diretório e só roda quando o pedido a nomeia; a porta `docs-flow` não foi alterada. Os três catálogos e os quatro manifests concordam em 0.4.0. `claude plugin validate` aprovou o marketplace na raiz e o pacote. Os links relativos novos resolvem. Não há caminho absoluto de máquina, ref de banco ou e-mail no conteúdo novo.
+
+**Kit.** `scripts/exemplo_visual_card.py` gerou o card de exemplo. `scripts/render_check.js` (Playwright Chromium) devolveu `boards:1`, `overflowX:0` e `external:0`, e o PNG foi aberto para inspeção. O formato de destino e a chave `quadro_como_funciona` são os dos quadros publicados no DietFlow-app em 30/11/2026: `docs/identidade-de-nome/` e os `docs/**/como-funciona-*.html`, conferidos em `origin/dev` `b49fdcb689`.
+
+**Limites.** Não houve exercício da skill em sessão nova, instalação Codex nem execução no Cursor.

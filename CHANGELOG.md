@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.4.0 — 2026-11-30
+
+- Nova `visual-card`, só sob demanda; a porta `docs-flow` não encaminha para ela. Explica com diagramas uma regra que já vale em dev, num HTML autocontido conferido num SHA. O card vai para `docs/<dono>/como-funciona-<assunto>.html`, com a chave `quadro_como_funciona` no `.context` dono e uma linha no README da pasta.
+- Nova receita `assets/playbooks/visual-card.md`:
+  - quando é card e quando não é;
+  - a ordem das 13 seções, com o primitivo e a pergunta do leitor de cada uma;
+  - escrita, forma e cor com significado fixo;
+  - conferência, publicação e atualização (com o aviso "Mudou desde o quadro");
+  - o que não fazer.
+- Nova referência `assets/references/didatica-visual.md`, com 18 princípios: a base de cada um, o efeito no card e o erro que evita.
+- Kit `scripts/visual_card.py` (Python 3 sem dependência) e `scripts/render_check.js`, que mede o card, fotografa e acusa vazamento lateral e requisição externa. Um card resolvido de exemplo está em `scripts/exemplo_visual_card.py`.
+
 ## 0.3.0 — 2026-11-30
 
 - O plugin passa a se chamar Docs Flow: repositório `nmarcofernandess/docs-flow`, marketplace e plugin `docs-flow@docs-flow`, pacote em `plugins/docs-flow` e porta de entrada na skill `docs-flow`. As skills `dev-docs`, `user-docs` e `admin-docs` e o conteúdo não mudam. Instalações de `dietflow-docs` precisam ser refeitas com o nome novo.

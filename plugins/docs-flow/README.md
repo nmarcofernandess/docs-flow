@@ -10,9 +10,12 @@ Plugin de documentação do DietFlow com uma porta de entrada e três públicos.
 | `skills/dev-docs/` | Doc técnica canônica em uma invocação: escopo, pesquisa, destino, escrita, consolidação, autorrevisão |
 | `skills/user-docs/` | Ajuda do nutricionista, uma página por tópico (D-542), layout fumadocs, revisão com o medidor |
 | `skills/admin-docs/` | Manual do Admin na mesma anatomia, com régua da operação, destino protegido e endereços |
+| `skills/visual-card/` | Só sob demanda: visual card "Como funciona", HTML autocontido com diagramas, conferido num SHA e publicado ao lado do dono em `docs/` |
 | `assets/references/axioma.md` | O axioma da página e do painel de ajuda |
 | `assets/playbooks/` | Descoberta do módulo, censo e impacto, receitas técnicas, destino e consolidação, diagramas, anatomia e voz da página, layout fumadocs, revisão, ajuda contextual, manual Admin |
 | `assets/references/` | Mapa de fontes do checkout, escrita EMBRAPII, origem das regras |
+| `assets/playbooks/visual-card.md`, `assets/references/didatica-visual.md` | Ordem das seções, forma, publicação e atualização do card; os princípios de didática por trás de cada seção |
+| `scripts/visual_card.py`, `scripts/render_check.js`, `scripts/exemplo_visual_card.py` | Kit do card (Python 3, sem dependência), conferência no Chromium (Playwright: altura, vazamento, requisição externa) e um card resolvido |
 | `scripts/medir_docs.py` | Mede páginas MDX contra as regras objetivas (só lê; Python 3, sem dependências) |
 
 Medição, da raiz do checkout do DietFlow: `python3 -I <pacote>/scripts/medir_docs.py content/docs content/admin-docs --resumo` (no Claude Code, `<pacote>` é `${CLAUDE_PLUGIN_ROOT}`).

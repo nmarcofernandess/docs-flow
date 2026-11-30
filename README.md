@@ -8,6 +8,7 @@ Plugin público de documentação do DietFlow para Codex, Claude Code e Cursor. 
 | dev-docs | Desenvolvimento | `docs/<tema>/`, README do owner, `.context/*.yaml` | Consolide as três docs de migration numa canônica |
 | user-docs | Nutricionista | `content/docs` (site e painel de ajuda) | Atualize a página de ajuda do Cálculo depois desta mudança |
 | admin-docs | Operador do Admin | `content/admin-docs` (`/admin-manual`) | Escreva o capítulo de Pagamentos do manual |
+| visual-card | Quem precisa entender uma regra já decidida | `docs/<dono>/como-funciona-<assunto>.html` e ponteiro no `.context` | Faça um visual card Como funciona da identidade de nome |
 
 `dev-docs` escreve a doc canônica no repositório do app, nunca em repositório pessoal ou pasta ignorada, e segue o `docs/README.md`, o manifest e o `CLAUDE.md` do checkout. `user-docs` e `admin-docs` aplicam a forma vigente: cada tópico é uma página só, com título que nomeia o assunto, sem par Início rápido + Guia completo; página que sai redireciona; capítulo sem conteúdo não aparece na navegação. As duas usam o layout fumadocs que o app registra e o medidor `scripts/medir_docs.py`.
 
@@ -23,7 +24,7 @@ codex plugin add docs-flow@docs-flow
 codex plugin list --marketplace docs-flow --json
 ```
 
-Inicie uma sessão nova para conferir a descoberta das quatro skills. Quem tinha o plugin pelo nome anterior, `dietflow-docs`, remove essa instalação e o marketplace antigo e instala `docs-flow@docs-flow`; o GitHub redireciona o endereço antigo do repositório, mas o identificador do plugin mudou. Ao migrar de uma skill global com nome parecido (por exemplo, uma `dietflow-docs` antiga de doc técnica, hoje substituída por `dev-docs`), selecione explicitamente a entrada do plugin e só desative a antiga depois de conferir a candidata.
+Inicie uma sessão nova para conferir a descoberta das cinco skills. A `visual-card` só roda quando o pedido a nomeia; a porta `docs-flow` não encaminha para ela. Quem tinha o plugin pelo nome anterior, `dietflow-docs`, remove essa instalação e o marketplace antigo e instala `docs-flow@docs-flow`; o GitHub redireciona o endereço antigo do repositório, mas o identificador do plugin mudou. Ao migrar de uma skill global com nome parecido (por exemplo, uma `dietflow-docs` antiga de doc técnica, hoje substituída por `dev-docs`), selecione explicitamente a entrada do plugin e só desative a antiga depois de conferir a candidata.
 
 ### Claude Code
 
@@ -57,6 +58,7 @@ As skills estão em `plugins/docs-flow/skills`; os assets relativos também prec
 - [Diagramas](plugins/docs-flow/assets/playbooks/diagramas-mermaid.md): Mermaid para diagrama novo, PlantUML onde a doc já o usa, com validação.
 - [Anatomia e voz](plugins/docs-flow/assets/playbooks/pagina-de-ajuda.md), [layout fumadocs](plugins/docs-flow/assets/playbooks/layout-fumadocs.md) e [revisão](plugins/docs-flow/assets/playbooks/revisao-docs.md): a página de ajuda e do manual, com exemplos bons e ruins tirados das versões reais.
 - [Ajuda contextual](plugins/docs-flow/assets/playbooks/ajuda-contextual.md) e [manual do Admin](plugins/docs-flow/assets/playbooks/manual-admin.md): o "?" e o painel; destino protegido, régua da operação e endereços do manual.
+- [Visual card](plugins/docs-flow/assets/playbooks/visual-card.md) e [didática do visual card](plugins/docs-flow/assets/references/didatica-visual.md): o card "Como funciona" em HTML autocontido, com o kit `scripts/visual_card.py`, a conferência `scripts/render_check.js` e um exemplo resolvido.
 - [Mapa de fontes](plugins/docs-flow/assets/references/fontes-dietflow.md), [EMBRAPII](plugins/docs-flow/assets/references/embrapii.md) e [origem das regras](plugins/docs-flow/assets/references/origem-das-regras.md).
 
 Os contratos do checkout prevalecem sobre o pacote: o dono do painel (`docs/module-help/SISTEMA-AJUDA-CONTEXTUAL-DRAWER.md`), `docs/documentacao/README.md`, o gate `check:module-help-docs` e os decretos registrados. Admin só publica em destino protegido comprovado; sem ele, produz rascunho fora de coleções compiladas. Autoria não implementa guard, rota, painel ou gate por consequência. O medidor é heurística: `FALHA` é regra objetiva, `AVISO` pede leitura.
@@ -69,7 +71,7 @@ Para substituir skills antigas, mantenha backup fora dos diretórios de descober
 
 ## Manutenção e distribuição
 
-Versão atual 0.2.0. Os três catálogos e quatro manifests do pacote devem manter identidade/versão coerentes. Preserve links relativos e empacote assets e `scripts/` com as skills. Publicar é fazer merge no `main`. Source público e release não comprovam instalação, execução em cada host ou qualidade de todas as docs do consumidor. Resultados efetivamente observados ficam em [Verificação](VERIFICATION.md).
+Versão atual 0.4.0. Os três catálogos e quatro manifests do pacote devem manter identidade/versão coerentes. Preserve links relativos e empacote assets e `scripts/` com as skills. Publicar é fazer merge no `main`. Source público e release não comprovam instalação, execução em cada host ou qualidade de todas as docs do consumidor. Resultados efetivamente observados ficam em [Verificação](VERIFICATION.md).
 
 ## Licença
 
