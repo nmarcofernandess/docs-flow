@@ -47,3 +47,7 @@ A release v0.1.2 foi publicada a partir do commit 71ea334609f6f7faec33414ed6a617
 **Kit.** `scripts/exemplo_visual_card.py` gerou o card de exemplo. `scripts/render_check.js` (Playwright Chromium) devolveu `boards:1`, `overflowX:0` e `external:0`, e o PNG foi aberto para inspeção. O formato de destino e a chave `quadro_como_funciona` são os dos quadros publicados no DietFlow-app em 30/11/2026: `docs/identidade-de-nome/` e os `docs/**/como-funciona-*.html`, conferidos em `origin/dev` `b49fdcb689`.
 
 **Limites.** Não houve exercício da skill em sessão nova, instalação Codex nem execução no Cursor.
+
+## Atualização 0.4.1 — montagem do artifact
+
+`scripts/montar_quadros.py` rodou sobre o DietFlow-app em `b5ea985a31` e montou 15 cards em 4 temas, com 1,5 MB. No Chromium, a 1440 e a 400 px de largura, o início, um card de tema e o quinto card da identidade de nome deram 0 rolagem lateral e 0 erro de script, e as capturas foram abertas para inspeção. A página foi publicada como artifact privado. `claude plugin validate` aprovou o marketplace e o pacote em 0.4.1.

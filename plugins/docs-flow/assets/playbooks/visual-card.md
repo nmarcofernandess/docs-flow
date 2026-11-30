@@ -86,12 +86,21 @@ node <pacote>/scripts/render_check.js card.html card.png
 
 Não ligue o card ao `.claude/CLAUDE.md` nem ao `manifest#entry_points`: quem chega pelo manifest cai no pattern, e o pattern aponta o card. Um assunto entregue em fatias pode reunir os cards num HTML só, com uma seção por fatia, quando são do mesmo dono e lidos em sequência.
 
+## Montar o artifact "Como funciona do DietFlow"
+
+Os cards também são lidos num artifact privado do claude.ai, "Como funciona do DietFlow" (https://claude.ai/artifact/AgnMDUTxYysy8hxMNU6Ta3). Ele tem abas por tema e um passo por card. **O repositório é a fonte e o artifact é um espelho:** ninguém edita o artifact à mão.
+
+1. Depois de entrar em `dev` um card novo ou alterado, atualize o checkout e rode `python3 <pacote>/scripts/montar_quadros.py <checkout-do-app> como-funciona.html`. O script junta os cards prontos, sem desenhar nada.
+2. Card novo entra num tema da lista `TEMAS` do script. Card fora da lista aparece em "Outros", para nada sumir em silêncio.
+3. Republique no mesmo endereço do artifact. Nunca crie um artifact novo para isso.
+4. Comentário de quem lê o artifact vira mudança no repositório (no dono e no card); depois monte e republique.
+
 ## Atualizar
 
 O card é uma foto num SHA. Quando a regra mudar:
 
 1. Mude primeiro o dono (pattern, README, código).
-2. Gere o card de novo com o SHA novo, no mesmo caminho, para os ponteiros continuarem valendo.
+2. Gere o card de novo com o SHA novo, no mesmo caminho, para os ponteiros continuarem valendo. Depois do merge, monte e republique o artifact.
 3. Sem o script de origem, recomece pelo exemplo. O HTML antigo serve de roteiro do conteúdo, nunca de fonte da verdade.
 
 Se não der para regerar agora, não reescreva o conteúdo à mão. Ponha no topo do HTML um aviso "Mudou desde o quadro" com o que mudou e o contrato vigente, e deixe a data e o SHA do quadro visíveis. Se a regra deixou de existir, apague o card e os dois ponteiros na mesma entrega.

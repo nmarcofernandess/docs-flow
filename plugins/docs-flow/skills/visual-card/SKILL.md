@@ -19,6 +19,7 @@ O app manda. Antes de decidir destino, leia `.claude/CLAUDE.md`, `docs/README.md
 4. **Gere com o kit.** Copie [`scripts/exemplo_visual_card.py`](../../scripts/exemplo_visual_card.py) e troque o conteúdo; o kit é [`scripts/visual_card.py`](../../scripts/visual_card.py), em Python 3 sem dependência.
 5. **Confira com os olhos.** `node scripts/render_check.js <card.html> <card.png>` (Playwright) tem de dar `boards:1`, `overflowX:0` e `external:0`. Depois abra o PNG e faça o teste do leitor com as perguntas do passo 1.
 6. **Publique ao lado do dono** como manda a receita: `docs/<pasta-do-dono>/como-funciona-<assunto>.html`, a chave `quadro_como_funciona` no `.context` dono e uma linha no README ou na doc canônica da pasta.
+7. **Depois do merge, republique o artifact** "Como funciona do DietFlow" com [`scripts/montar_quadros.py`](../../scripts/montar_quadros.py), no mesmo endereço (receita, seção "Montar o artifact").
 
 ## Entregar
 

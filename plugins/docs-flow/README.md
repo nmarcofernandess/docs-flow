@@ -16,6 +16,7 @@ Plugin de documentação do DietFlow com uma porta de entrada e três públicos.
 | `assets/references/` | Mapa de fontes do checkout, escrita EMBRAPII, origem das regras |
 | `assets/playbooks/visual-card.md`, `assets/references/didatica-visual.md` | Ordem das seções, forma, publicação e atualização do card; os princípios de didática por trás de cada seção |
 | `scripts/visual_card.py`, `scripts/render_check.js`, `scripts/exemplo_visual_card.py` | Kit do card (Python 3, sem dependência), conferência no Chromium (Playwright: altura, vazamento, requisição externa) e um card resolvido |
+| `scripts/montar_quadros.py` | Junta os cards publicados no app numa página com abas por tema e um passo por card, para o artifact "Como funciona do DietFlow" |
 | `scripts/medir_docs.py` | Mede páginas MDX contra as regras objetivas (só lê; Python 3, sem dependências) |
 
 Medição, da raiz do checkout do DietFlow: `python3 -I <pacote>/scripts/medir_docs.py content/docs content/admin-docs --resumo` (no Claude Code, `<pacote>` é `${CLAUDE_PLUGIN_ROOT}`).

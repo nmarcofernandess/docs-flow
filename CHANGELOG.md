@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.1 — 2026-11-30
+
+- Novo `scripts/montar_quadros.py`: lê os cards em `docs/**/como-funciona-*.html` do checkout do app e monta a página do artifact "Como funciona do DietFlow". A página tem abas por tema, um passo por card, o aviso "Mudou desde o quadro", o botão de tamanho real e o SHA de origem. Card sem tema cai em "Outros".
+- A receita do visual card e a skill ganham o passo de republicar o artifact depois do merge, sempre no mesmo endereço. O repositório é a fonte e o artifact é o espelho.
+
 ## 0.4.0 — 2026-11-30
 
 - Nova `visual-card`, só sob demanda; a porta `docs-flow` não encaminha para ela. Explica com diagramas uma regra que já vale em dev, num HTML autocontido conferido num SHA. O card vai para `docs/<dono>/como-funciona-<assunto>.html`, com a chave `quadro_como_funciona` no `.context` dono e uma linha no README da pasta.
