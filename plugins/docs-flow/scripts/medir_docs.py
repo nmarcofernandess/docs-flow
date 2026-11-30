@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Mede páginas MDX da ajuda do DietFlow (content/docs, content/admin-docs) contra as
-regras do plugin DietFlow Docs.
+regras do plugin Docs Flow.
 
 Uso (da raiz do repositório do DietFlow):
     python3 -I <pacote>/scripts/medir_docs.py content/docs/modulos/calculo

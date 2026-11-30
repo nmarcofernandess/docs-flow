@@ -1,9 +1,9 @@
 ---
-name: dietflow-docs
+name: docs-flow
 description: "Porta de entrada da documentação do DietFlow. Use para qualquer pedido de documentar, atualizar, consolidar, revisar ou recensear docs do DietFlow: lê o pedido, decide o público e encaminha para dev-docs (docs/ do app, READMEs de owner, .context), user-docs (ajuda do nutricionista em content/docs) ou admin-docs (manual do Admin em content/admin-docs). Pedido misto é dividido por público, sem misturar destinos."
 ---
 
-# DietFlow Docs: porta de entrada
+# Docs Flow: porta de entrada
 
 Decida o público pelo leitor do texto, não pela pessoa que pede. Depois carregue a skill do público e siga só ela. Não pergunte o público quando o pedido ou o destino já o determinam.
 

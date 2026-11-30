@@ -1,20 +1,20 @@
 {
-  "name": "dietflow-docs",
-  "description": "Porta única DietFlow Docs: encaminha para Dev Docs (docs/ do app), User Docs (ajuda do nutricionista, uma página por tópico) e Admin Docs (manual do Admin), com receitas, layout fumadocs e medidor.",
+  "name": "docs-flow",
+  "description": "Porta única Docs Flow: encaminha para Dev Docs (docs/ do app), User Docs (ajuda do nutricionista, uma página por tópico) e Admin Docs (manual do Admin), com receitas, layout fumadocs e medidor.",
   "owner": {
     "name": "Marco Antonio",
     "url": "https://github.com/nmarcofernandess"
   },
   "plugins": [
     {
-      "name": "dietflow-docs",
-      "version": "0.2.0",
-      "description": "Porta única DietFlow Docs: encaminha para Dev Docs (docs/ do app), User Docs (ajuda do nutricionista, uma página por tópico) e Admin Docs (manual do Admin), com receitas, layout fumadocs e medidor.",
+      "name": "docs-flow",
+      "version": "0.3.0",
+      "description": "Porta única Docs Flow: encaminha para Dev Docs (docs/ do app), User Docs (ajuda do nutricionista, uma página por tópico) e Admin Docs (manual do Admin), com receitas, layout fumadocs e medidor.",
       "author": {
         "name": "Marco Antonio",
         "url": "https://github.com/nmarcofernandess"
       },
-      "repository": "https://github.com/nmarcofernandess/dietflow-docs",
+      "repository": "https://github.com/nmarcofernandess/docs-flow",
       "license": "MIT",
       "keywords": [
         "documentation",
@@ -24,7 +24,7 @@
         "mermaid",
         "agent-skills"
       ],
-      "source": "./plugins/dietflow-docs",
+      "source": "./plugins/docs-flow",
       "category": "productivity"
     }
   ]

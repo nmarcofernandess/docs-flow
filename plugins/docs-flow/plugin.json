@@ -1,13 +1,13 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "dietflow-docs",
-  "version": "0.2.0",
-  "description": "Porta única DietFlow Docs: encaminha para Dev Docs (docs/ do app), User Docs (ajuda do nutricionista, uma página por tópico) e Admin Docs (manual do Admin), com receitas, layout fumadocs e medidor.",
+  "name": "docs-flow",
+  "version": "0.3.0",
+  "description": "Porta única Docs Flow: encaminha para Dev Docs (docs/ do app), User Docs (ajuda do nutricionista, uma página por tópico) e Admin Docs (manual do Admin), com receitas, layout fumadocs e medidor.",
   "author": {
     "name": "Marco Antonio",
     "url": "https://github.com/nmarcofernandess"
   },
-  "repository": "https://github.com/nmarcofernandess/dietflow-docs",
+  "repository": "https://github.com/nmarcofernandess/docs-flow",
   "license": "MIT",
   "keywords": [
     "documentation",
@@ -20,9 +20,9 @@
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "DietFlow Docs",
+        "displayName": "Docs Flow",
         "shortDescription": "Dev, User e Admin Docs numa porta só",
-        "longDescription": "Porta única DietFlow Docs: encaminha para Dev Docs (docs/ do app), User Docs (ajuda do nutricionista, uma página por tópico) e Admin Docs (manual do Admin), com receitas, layout fumadocs e medidor.",
+        "longDescription": "Porta única Docs Flow: encaminha para Dev Docs (docs/ do app), User Docs (ajuda do nutricionista, uma página por tópico) e Admin Docs (manual do Admin), com receitas, layout fumadocs e medidor.",
         "developerName": "Marco Antonio",
         "category": "Productivity",
         "capabilities": [

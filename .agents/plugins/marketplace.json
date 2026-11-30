@@ -1,16 +1,16 @@
 {
-  "name": "dietflow-docs",
+  "name": "docs-flow",
   "interface": {
-    "displayName": "DietFlow Docs"
+    "displayName": "Docs Flow"
   },
   "plugins": [
     {
-      "name": "dietflow-docs",
-      "version": "0.2.0",
-      "description": "Porta única DietFlow Docs: encaminha para Dev Docs (docs/ do app), User Docs (ajuda do nutricionista, uma página por tópico) e Admin Docs (manual do Admin), com receitas, layout fumadocs e medidor.",
+      "name": "docs-flow",
+      "version": "0.3.0",
+      "description": "Porta única Docs Flow: encaminha para Dev Docs (docs/ do app), User Docs (ajuda do nutricionista, uma página por tópico) e Admin Docs (manual do Admin), com receitas, layout fumadocs e medidor.",
       "source": {
         "source": "local",
-        "path": "./plugins/dietflow-docs"
+        "path": "./plugins/docs-flow"
       },
       "policy": {
         "installation": "AVAILABLE",

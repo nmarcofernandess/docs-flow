@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0 — 2026-11-30
+
+- O plugin passa a se chamar Docs Flow: repositório `nmarcofernandess/docs-flow`, marketplace e plugin `docs-flow@docs-flow`, pacote em `plugins/docs-flow` e porta de entrada na skill `docs-flow`. As skills `dev-docs`, `user-docs` e `admin-docs` e o conteúdo não mudam. Instalações de `dietflow-docs` precisam ser refeitas com o nome novo.
+
 ## 0.2.0 — 2026-11-28
 
 - `dietflow-docs` passa a ser a porta única: lê o pedido, decide o público e encaminha para Dev Docs, User Docs ou Admin Docs; pedido misto é dividido por público sem misturar destinos.
