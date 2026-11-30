@@ -22,7 +22,7 @@ A forma do quadro, a escrita, a conferência e a publicação no canvas. O porqu
 | Vereditos | `verdicts([(True, ...), (False, ...), (False, ...)])` | O certo e os dois erros mais prováveis |
 | Alcance | `scope([(título, por quê, [itens]), ...])` | Onde a ideia vale e onde não vale. Tire se a ideia vale em todo lugar |
 
-Desenhos disponíveis no kit: `compare` (dois valores com = ou ≠), `field` (campo com rótulo e dica), `button`/`buttons`, `dialog` (janela com ícone, corpo e ações), `preview` (o que a ação vai gravar), `screen` (um pedaço de tela), `item` (linha de lista com estado), `toast`, `flow` (até quatro caixas em sequência), `arrow` (o gesto que leva de um estado ao outro), `tag`, `text`, `stack` e `row`. A assinatura de cada um está na docstring de [`scripts/concept_board.py`](../../scripts/concept_board.py). Desenho que falta entra no kit de forma genérica e é testado com o exemplo.
+Desenhos disponíveis no kit: `compare` (dois valores com = ou ≠), `field` (campo com rótulo e dica), `button`/`buttons` (inclusive `light-danger` e `flat-danger`), `dialog` (janela com ícone, corpo e ações), `inline_confirm` (a pergunta dentro da própria janela), `preview` (o que a ação vai gravar), `screen` (um pedaço de tela), `item` (linha de lista com estado; com `check`, a tarefa com bolinha e riscado), `toast` (com `action`, o Desfazer), `flow` (até quatro caixas em sequência), `arrow` (o gesto que leva de um estado ao outro), `tag`, `text`, `stack` e `row`. A assinatura de cada um está na docstring de [`scripts/concept_board.py`](../../scripts/concept_board.py). Desenho que falta entra no kit de forma genérica e é testado com o exemplo.
 
 ## Escrita
 
@@ -41,8 +41,10 @@ Desenhos disponíveis no kit: `compare` (dois valores com = ou ≠), `field` (ca
 ## Conferir
 
 ```bash
-NODE_PATH=$(npm root -g) python3 conceito_<assunto>.py <pasta de saída>
+DOCS_FLOW_KIT=<plugin>/scripts NODE_PATH=$(npm root -g) python3 conceito_<assunto>.py <pasta de saída>
 ```
+
+`DOCS_FLOW_KIT` só é preciso quando o script foi copiado para fora da pasta `scripts/` do plugin.
 
 O kit grava `<slug>.html`, roda o `render_check.js` e grava `<slug>.png` e `<slug>.dc.html`. Ele falha se não houver `.board`, se algo vazar para a direita ou se houver requisição externa.
 

@@ -77,12 +77,13 @@ def row(*parts, gap=10, align='center'):
 
 def column(n, title, drawing, caption):
     """Um passo da ideia: número, título que afirma, um desenho e uma legenda de uma ou duas frases."""
+    # Subgrid: título, desenho e legenda de todas as colunas ficam nas mesmas linhas, mesmo quando um título quebra.
     return (f'<div style="background: #fff; border-radius: 20px; box-shadow: 0 2px 10px rgb(0 0 0 / 0.06), 0 0 1px rgb(0 0 0 / 0.3); '
-            f'padding: 28px 30px; display: flex; flex-direction: column; gap: 22px; min-width: 0;">'
-            f'<div style="display: flex; align-items: center; gap: 14px;">'
+            f'padding: 28px 30px; grid-row: span 3; display: grid; grid-template-rows: subgrid; row-gap: 22px; min-width: 0;">'
+            f'<div style="display: flex; align-items: flex-start; gap: 14px;">'
             f'<span style="width: 40px; height: 40px; border-radius: 12px; background: {INK}; color: #fff; font-size: 20px; font-weight: 700; '
             f'display: inline-flex; align-items: center; justify-content: center; flex: none;">{n}</span>'
-            f'<span style="font-size: 26px; line-height: 32px; font-weight: 700;">{E(title)}</span></div>'
+            f'<span style="padding-top: 4px; font-size: 26px; line-height: 32px; font-weight: 700;">{E(title)}</span></div>'
             f'<div style="flex: 1; display: flex; flex-direction: column; gap: 14px; justify-content: center; min-width: 0;">{drawing}</div>'
             f'<p style="margin: 0; font-size: 18px; line-height: 27px; color: {MUTED};">{rich(caption)}</p></div>')
 
@@ -124,7 +125,7 @@ def board(label, title, lede, columns, verdicts=None, scope=None):
         f'<span style="font-size: 14px; line-height: 18px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: {SOFT};">Conceito · {E(label)}</span>'
         f'<h1 style="margin: 0; font-size: 56px; line-height: 64px; font-weight: 700; letter-spacing: -0.02em;">{E(title)}</h1>'
         f'<p style="margin: 0; max-width: 1500px; font-size: 24px; line-height: 34px; color: #374151;">{rich(lede)}</p></div>',
-        f'<div style="display: grid; grid-template-columns: repeat({n}, minmax(0, 1fr)); gap: 24px; align-items: stretch;">{"".join(columns)}</div>',
+        f'<div style="display: grid; grid-template-columns: repeat({n}, minmax(0, 1fr)); grid-template-rows: auto 1fr auto; column-gap: 24px; row-gap: 0;">{"".join(columns)}</div>',
     ]
     if verdicts:
         parts.append(verdicts)
@@ -170,6 +171,8 @@ def button(text, kind='primary', disabled=False):
         'danger': f'background: {DANGER}; color: {INK};',
         'light': f'background: transparent; color: {INK};',
         'neutral': f'background: #f4f4f5; color: {INK};',
+        'light-danger': f'background: transparent; color: {FIELD_RED};',   # Sair sem salvar
+        'flat-danger': f'background: #ffeaeb; color: {FIELD_RED};',        # Descartar
     }[kind]
     op = ' opacity: 0.45;' if disabled else ''
     return (f'<span style="display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 16px; border-radius: 12px; '
@@ -212,6 +215,19 @@ def dialog(title, body, actions='', icon_name='warn', width=460):
             + (f'<div style="padding: 4px 24px 20px;">{actions}</div>' if actions else '') + '</div>')
 
 
+def inline_confirm(window_title, question, actions, icon_name='warn', height=300):
+    """O aviso dentro da própria janela (inlineConfirmation): o formulário fica apagado atrás e a pergunta ocupa a janela."""
+    lines = ''.join(f'<div style="height: 12px; border-radius: 6px; background: #e5e7eb; width: {w}%;"></div>' for w in (92, 70, 84, 60, 76))
+    return (f'<div style="position: relative; height: {height}px; border-radius: 16px; background: #fff; overflow: hidden; '
+            f'box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.12), 0 0 1px rgb(0 0 0 / 0.3);">'
+            f'<div style="padding: 20px 24px; display: flex; flex-direction: column; gap: 14px; filter: blur(1.5px);">'
+            f'<span style="font-size: 18px; font-weight: 600;">{E(window_title)}</span>{lines}</div>'
+            f'<div style="position: absolute; inset: 0; background: rgb(255 255 255 / 0.86); display: flex; flex-direction: column; align-items: center; '
+            f'justify-content: center; gap: 14px; padding: 20px; text-align: center;">{icon(icon_name, SOFT, 36)}'
+            f'<span style="font-size: 18px; line-height: 26px; font-weight: 600;">{E(question)}</span>'
+            f'<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;">{actions}</div></div></div>')
+
+
 def screen(*parts, title=None):
     """Um pedaço de tela do app (ficha, editor, lista), em fundo claro."""
     t = f'<span style="font-size: 16px; font-weight: 600;">{E(title)}</span>' if title else ''
@@ -219,8 +235,21 @@ def screen(*parts, title=None):
             f'border: 1px solid {LINE};">{t}{"".join(parts)}</div>')
 
 
-def item(name_text, state=None, tone='ok', muted=False):
-    """Uma linha de lista com o estado à direita (Ativo, Arquivado, Importado...)."""
+def item(name_text, state=None, tone='ok', muted=False, check=None, sub=None):
+    """Uma linha de lista com o estado à direita (Ativo, Arquivado, Importado...).
+    check=False desenha a bolinha vazia; check=True, a bolinha marcada e o nome riscado a 60% (tarefa concluída).
+    sub é a linha de apoio sob o nome (data, recorrência)."""
+    if check is not None:
+        mark = (f'<span style="width: 22px; height: 22px; border-radius: 9999px; background: {PRIMARY}; display: inline-flex; align-items: center; justify-content: center; flex: none;">{icon("check", "#ffffff", 14)}</span>'
+                if check else '<span style="width: 22px; height: 22px; border-radius: 9999px; border: 2px solid #a1a1aa; box-sizing: border-box; flex: none;"></span>')
+        deco = 'text-decoration: line-through; opacity: 0.6;' if check else ''
+        s = f'<span style="font-size: 14px; color: {SOFT}; {deco}">{E(sub)}</span>' if sub else ''
+        st = ''
+        if state:
+            fg, bg, _ = TONE[tone]
+            st = f'<span style="font-size: 13px; font-weight: 600; padding: 2px 10px; border-radius: 9999px; background: {bg}; color: {fg};">{E(state)}</span>'
+        return (f'<div style="display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 6px 18px; border-radius: 12px; background: #fff; border: 1px solid {LINE};">'
+                f'{mark}<span style="flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0;"><span style="font-size: 17px; font-weight: 600; {deco}">{E(name_text)}</span>{s}</span>{st}</div>')
     color = '#9ca3af' if muted else INK
     st = ''
     if state:
@@ -230,14 +259,16 @@ def item(name_text, state=None, tone='ok', muted=False):
             f'border-radius: 12px; background: #fff; border: 1px solid {LINE};"><span style="font-size: 17px; font-weight: 600; color: {color};">{E(name_text)}</span>{st}</div>')
 
 
-def toast(tone, title, desc=None):
-    """Aviso (toast) no tom do resultado: ok, no, warn ou info."""
+def toast(tone, title, desc=None, action=None):
+    """Aviso (toast) no tom do resultado: ok, no, warn ou info. action é o rótulo do botão do aviso (Desfazer)."""
     fg, bg, bd = TONE[tone]
     ic = {'ok': 'check', 'no': 'x', 'warn': 'warn', 'info': 'info', 'out': 'info'}[tone]
     d = f'<span style="font-size: 14px; line-height: 20px; color: {fg}; opacity: 0.85;">{E(desc)}</span>' if desc else ''
     return (f'<div style="display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; border-radius: 12px; background: {bg}; border: 1px solid {bd}; '
             f'color: {fg}; box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.08);">{icon(ic, fg, 20)}'
-            f'<span style="display: flex; flex-direction: column; gap: 2px; min-width: 0;"><span style="font-size: 15px; line-height: 21px; font-weight: 600;">{E(title)}</span>{d}</span></div>')
+            f'<span style="flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0;"><span style="font-size: 15px; line-height: 21px; font-weight: 600;">{E(title)}</span>{d}</span>'
+            + (f'<span style="align-self: center; padding: 6px 12px; border-radius: 10px; border: 1.5px solid {bd}; background: #ffffff; font-size: 14px; font-weight: 600; white-space: nowrap;">{E(action)}</span>' if action else '')
+            + '</div>')
 
 
 def flow(*steps):

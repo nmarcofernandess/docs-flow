@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.5.1 — 2026-11-30
+
+- Kit do quadro, a partir do uso nos primeiros quadros:
+  - as colunas usam subgrid: título, desenho e legenda ficam alinhados entre colunas mesmo quando um título quebra;
+  - `item(check=..., sub=...)` desenha a linha com bolinha vazia ou marcada e o nome riscado (tarefa concluída);
+  - `toast(action=...)` mostra o botão do aviso (Desfazer);
+  - `button` ganha `light-danger` (Sair sem salvar) e `flat-danger` (Descartar);
+  - novo `inline_confirm`, a pergunta dentro da própria janela, com o formulário apagado atrás.
+- O exemplo aceita `DOCS_FLOW_KIT` para achar o kit quando copiado para fora do plugin.
+
 ## 0.5.0 — 2026-11-30
 
 - `visual-card` vira o **quadro de conceito**: uma tela com a ideia de um assunto que já vale em dev (título que afirma a regra, o porquê, três passos com um desenho cada, o certo e os erros prováveis, e onde vale). Mostra a ideia, não a construção: sem path, símbolo, teste, SHA ou PR. Vai para o canvas de quadros, lado a lado; não vai mais para `docs/` nem ganha ponteiro no `.context`.

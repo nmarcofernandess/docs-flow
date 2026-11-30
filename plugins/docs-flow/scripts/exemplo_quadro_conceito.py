@@ -7,7 +7,8 @@ porquê, três passos com um desenho cada, o certo e os erros prováveis, e onde
 import os
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+# Copiado para fora do plugin: defina DOCS_FLOW_KIT com a pasta scripts/ do plugin.
+sys.path.insert(0, os.environ.get('DOCS_FLOW_KIT', os.path.dirname(os.path.abspath(__file__))))
 from concept_board import (arrow, board, button, buttons, column, compare, dialog, field, item, preview,  # noqa: E402
                            scope, screen, stack, verdicts, write)
 
