@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.5.2 — 2026-11-30
+
+Retorno das cinco frentes que migraram dez assuntos do DietFlow para doc canônica, `.context` e quadro de conceito.
+
+- Kit do quadro:
+  - API pública em `__all__`, com `add_icon` para registrar ícone sem editar o kit;
+  - `record` (card de registro com bloco da data e bolinha de escolha);
+  - `tag` com ícone (origem);
+  - `compare(tone=...)` neutro quando a diferença é o certo;
+  - `item(sub=...)` também sem `check`;
+  - `buttons(left=...)` para a ação terciária;
+  - `field(placeholder=True)`;
+  - `dialog(icon_color=...)`.
+- `dev-docs`:
+  - os links partem da pasta da skill;
+  - assunto que é seção de uma doc de vários assuntos (doc própria ou seção);
+  - contrato denso ganha seção numerada;
+  - nome sem homônimo no app;
+  - texto ratificado se preserva;
+  - o que ainda não segue a regra mora na doc com dono;
+  - "dono único" se confere pelos chamadores;
+  - README sem acento.
+- `diagramas-mermaid.md`: armadilhas de sintaxe (`;` e `#` em mensagem de sequência, aspas e parênteses em rótulo, título de subgraph cortado, `<br/>`) e o comando de conferência com `mmdc`.
+
 ## 0.5.1 — 2026-11-30
 
 - Kit do quadro, a partir do uso nos primeiros quadros:

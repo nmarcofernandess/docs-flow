@@ -162,6 +162,15 @@ Antes de produzir o gráfico, escreva a pergunta e localize fatos suficientes pa
 
 A integração de um viewer Markdown, site MDX e drawer são capacidades distintas. Só inserir um bloco mermaid não comprova diagrama visual. Ao alterar suporte compartilhado, respeitar os componentes e a gramática do destino e seus consumidores. Converter PlantUML apenas quando pertinente e preservando significado; esta receita não autoriza migração global.
 
+## Armadilhas de sintaxe do Mermaid
+
+- Em `sequenceDiagram`, `;` dentro de uma mensagem encerra a linha e quebra o parse; `#` abre entidade. Troque por vírgula ou "e".
+- Aspas soltas e parênteses em rótulo de nó de `flowchart` quebram o parse: use `["rótulo (com parênteses)"]`.
+- Título longo de `subgraph` é cortado no render: encurte e explique no texto.
+- `<br/>` quebra linha dentro do nó; `\n` não.
+
+Confira renderizando: `npx mmdc -i diagrama.mmd -o diagrama.png` (com `-p puppeteer.json` apontando `executablePath` quando o navegador já vem instalado), e abra o PNG.
+
 ## Limites por documento
 
 No máximo três diagramas por doc e cerca de dez nós principais por diagrama. Passou disso, a doc provavelmente junta assuntos que pedem seções ou páginas próprias. O texto diz o que acontece; o diagrama mostra como as peças se ligam. Um diagrama que uma frase resolve não entra.

@@ -29,6 +29,10 @@ import os
 import re
 import subprocess
 
+__all__ = ['TONE', 'INK', 'MUTED', 'SOFT', 'LINE', 'PRIMARY', 'rich', 'icon', 'add_icon', 'stack', 'row', 'column', 'verdicts', 'scope', 'board',
+           'tag', 'name', 'compare', 'arrow', 'button', 'buttons', 'field', 'preview', 'text', 'dialog', 'inline_confirm', 'screen',
+           'item', 'record', 'toast', 'flow', 'page', 'artboard', 'write']
+
 E = _html.escape
 HERE = os.path.dirname(os.path.abspath(__file__))
 SANS = "font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;"
@@ -58,6 +62,11 @@ def rich(t):
     s = E(str(t))
     s = re.sub(r'\*\*(.+?)\*\*', r'<strong style="font-weight: 700;">\1</strong>', s)
     return re.sub(r'`(.+?)`', r'<code style="font-family: ui-monospace, Menlo, monospace; font-size: 0.92em; padding: 1px 5px; border-radius: 5px; background: #eef0f3;">\1</code>', s)
+
+
+def add_icon(name, path_d):
+    """Registra um ícone (o atributo d de um path 24x24, traço) para usar em icon(), dialog(), tag() e toast()."""
+    _ICON_PATH[name] = path_d
 
 
 def icon(name, color=SOFT, size=22):
@@ -137,10 +146,12 @@ def board(label, title, lede, columns, verdicts=None, scope=None):
 
 # ─────────────────────────── desenhos (o mínimo de tela que mostra a ideia)
 
-def tag(text, tone='out'):
+def tag(text, tone='out', icon_name=None):
+    """Selo com texto; icon_name põe um ícone antes (por exemplo a origem: Sistema, Meu conteúdo)."""
     fg, bg, bd = TONE[tone]
-    return (f'<span style="display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 9999px; background: {bg}; '
-            f'color: {fg}; border: 1.5px solid {bd}; font-size: 14px; font-weight: 600; white-space: nowrap;">{E(text)}</span>')
+    ic = icon(icon_name, fg, 15) if icon_name else ''
+    return (f'<span style="display: inline-flex; align-self: flex-start; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 9999px; background: {bg}; '
+            f'color: {fg}; border: 1.5px solid {bd}; font-size: 14px; font-weight: 600; white-space: nowrap;">{ic}{E(text)}</span>')
 
 
 def name(text):
@@ -149,12 +160,14 @@ def name(text):
             f'border: 1.5px solid #d1d5db; font-size: 17px; font-weight: 500; white-space: pre;">{E(text)}</span>')
 
 
-def compare(a, b, same, yes='mesmo', no='diferente'):
-    """Dois valores lado a lado com = ou ≠ e o veredito."""
-    fg = TONE['ok' if same else 'no'][0]
+def compare(a, b, same, yes='mesmo', no='diferente', tone=None):
+    """Dois valores lado a lado com = ou ≠ e o veredito. Por padrão = é verde e ≠ é vermelho;
+    tone='out' (ou 'info') pinta neutro quando a diferença é o comportamento certo (a cópia não segue a origem)."""
+    t = tone or ('ok' if same else 'no')
+    fg = TONE[t][0]
     return (f'<div style="display: grid; grid-template-columns: auto 28px auto 1fr; align-items: center; gap: 10px;">'
             f'{name(a)}<span style="font-size: 26px; font-weight: 700; color: {fg}; text-align: center;">{"=" if same else "≠"}</span>{name(b)}'
-            f'<span style="justify-self: end;">{tag(yes if same else no, "ok" if same else "no")}</span></div>')
+            f'<span style="justify-self: end;">{tag(yes if same else no, t)}</span></div>')
 
 
 def arrow(text=None):
@@ -179,12 +192,15 @@ def button(text, kind='primary', disabled=False):
             f'{st}{op} font-size: 14px; font-weight: 500; white-space: nowrap;">{E(text)}</span>')
 
 
-def buttons(*items):
-    return f'<div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px;">{"".join(items)}</div>'
+def buttons(*items, left=None):
+    """Ações à direita; left é a ação terciária à esquerda (Descartar e carregar o salvo, Substituir)."""
+    lft = f'<div style="display: flex; gap: 8px; margin-right: auto;">{left}</div>' if left else ''
+    return f'<div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px;">{lft}{"".join(items)}</div>'
 
 
-def field(label, value, hint=None, tone='no', focused=False, required=True):
-    """Campo com rótulo fora e acima e a dica sob o controle (description do HeroUI)."""
+def field(label, value, hint=None, tone='no', focused=False, required=True, placeholder=False):
+    """Campo com rótulo fora e acima e a dica sob o controle (description do HeroUI).
+    placeholder=True mostra value em cinza, como o texto que aparece no campo vazio."""
     bd = PRIMARY if focused else '#e4e4e7'
     star = f' <span style="color: {FIELD_RED};">*</span>' if required else ''
     h = f'<span style="font-size: 13px; line-height: 18px; color: {TONE[tone][0]};">{E(hint)}</span>' if hint else ''
@@ -192,7 +208,7 @@ def field(label, value, hint=None, tone='no', focused=False, required=True):
     return (f'<div style="display: flex; flex-direction: column; gap: 6px; min-width: 0;">'
             f'<span style="font-size: 13px; font-weight: 500;">{E(label)}{star}</span>'
             f'<div style="display: flex; align-items: center; height: 40px; padding: 0 12px; border-radius: 12px; border: 2px solid {bd}; background: #fff; '
-            f'box-sizing: border-box; font-size: 15px; white-space: pre;">{v}</div>{h}</div>')
+            f'box-sizing: border-box; font-size: 15px; white-space: pre;{" color: #a1a1aa;" if placeholder else ""}">{v}</div>{h}</div>')
 
 
 def preview(title, value):
@@ -205,9 +221,9 @@ def text(t, size=15, color=None):
     return f'<p style="margin: 0; font-size: {size}px; line-height: 1.5; color: {color or "#374151"};">{rich(t)}</p>'
 
 
-def dialog(title, body, actions='', icon_name='warn', width=460):
-    """Janela (BaseModal): ícone cinza, título, corpo e ações à direita."""
-    ic = icon(icon_name) if icon_name else ''
+def dialog(title, body, actions='', icon_name='warn', width=460, icon_color=None):
+    """Janela (BaseModal): ícone (cinza por padrão), título, corpo e ações."""
+    ic = icon(icon_name, icon_color or SOFT) if icon_name else ''
     return (f'<div style="width: {width}px; max-width: 100%; box-sizing: border-box; border-radius: 16px; background: #fff; '
             f'box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.12), 0 8px 10px -6px rgb(0 0 0 / 0.08), 0 0 1px rgb(0 0 0 / 0.3); display: flex; flex-direction: column;">'
             f'<div style="display: flex; align-items: center; gap: 12px; padding: 20px 24px 8px;">{ic}<span style="font-size: 18px; line-height: 26px; font-weight: 600;">{E(title)}</span></div>'
@@ -255,8 +271,30 @@ def item(name_text, state=None, tone='ok', muted=False, check=None, sub=None):
     if state:
         fg, bg, _ = TONE['out' if muted else tone]
         st = f'<span style="font-size: 13px; font-weight: 600; padding: 2px 10px; border-radius: 9999px; background: {bg}; color: {fg};">{E(state)}</span>'
-    return (f'<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 0 18px; '
-            f'border-radius: 12px; background: #fff; border: 1px solid {LINE};"><span style="font-size: 17px; font-weight: 600; color: {color};">{E(name_text)}</span>{st}</div>')
+    s = f'<span style="font-size: 14px; color: {SOFT};">{E(sub)}</span>' if sub else ''
+    return (f'<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 6px 18px; '
+            f'border-radius: 12px; background: #fff; border: 1px solid {LINE};"><span style="display: flex; flex-direction: column; gap: 2px; min-width: 0;">'
+            f'<span style="font-size: 17px; font-weight: 600; color: {color};">{E(name_text)}</span>{s}</span>{st}</div>')
+
+
+def record(day, month, title, sub=None, state=None, tone='ok', selected=None):
+    """Card de registro do paciente: o bloco da data clínica, o título e a linha de apoio.
+    selected=False/True desenha a bolinha de escolha (janela de importar); state é o selo à direita."""
+    radio = ''
+    if selected is not None:
+        radio = (f'<span style="width: 20px; height: 20px; border-radius: 9999px; box-sizing: border-box; flex: none; '
+                 + (f'border: 6px solid {PRIMARY};' if selected else 'border: 2px solid #a1a1aa;') + '"></span>')
+    st = ''
+    if state:
+        fg, bg, _ = TONE[tone]
+        st = f'<span style="font-size: 13px; font-weight: 600; padding: 2px 10px; border-radius: 9999px; background: {bg}; color: {fg}; white-space: nowrap;">{E(state)}</span>'
+    s = f'<span style="font-size: 14px; color: {SOFT};">{E(sub)}</span>' if sub else ''
+    bd = f'2px solid {PRIMARY}' if selected else f'1px solid {LINE}'
+    return (f'<div style="display: flex; align-items: center; gap: 14px; padding: 10px 16px; border-radius: 12px; background: #fff; border: {bd};">{radio}'
+            f'<span style="display: inline-flex; flex-direction: column; align-items: center; justify-content: center; min-width: 52px; height: 48px; padding: 0 8px; box-sizing: border-box; border-radius: 10px; white-space: nowrap; '
+            f'background: #f4f4f5; flex: none;"><span style="font-size: 20px; line-height: 22px; font-weight: 700;">{E(day)}</span>'
+            f'<span style="font-size: 11px; line-height: 14px; color: {SOFT}; text-transform: uppercase;">{E(month)}</span></span>'
+            f'<span style="flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0;"><span style="font-size: 17px; font-weight: 600;">{E(title)}</span>{s}</span>{st}</div>')
 
 
 def toast(tone, title, desc=None, action=None):
