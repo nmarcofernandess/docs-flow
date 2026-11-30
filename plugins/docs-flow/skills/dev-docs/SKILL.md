@@ -17,11 +17,12 @@ Doc com tema claro não precisa de spec, plano ou ciclo de revisão separados. F
 2. **Pesquisa.** Inventário das fontes, quem linka para elas, redundâncias, lacunas e lixo (MD dentro de `.context`, fóssil sem dono). Para entender o módulo, siga [descoberta do módulo](../../assets/playbooks/descoberta-do-modulo.md).
 3. **Decisão.** Onde mora, nome do arquivo, o que absorver, apagar, reapontar ou manter, esqueleto de seções e os diagramas que respondem uma pergunta. Use [destino e consolidação](../../assets/playbooks/destino-tecnico.md).
 4. **Escrita.** [Receitas técnicas](../../assets/playbooks/documentacao-tecnica.md): propósito antes do mecanismo, prosa causal, paths, símbolos e comandos conferidos no checkout. Diagramas por [Mermaid ou PlantUML](../../assets/playbooks/diagramas-mermaid.md), no máximo três por doc.
-5. **Limpeza.** Reaponte referências antes de apagar, remova o absorvido, confirme busca zero pelos nomes antigos, deduplique a prosa que repetia o conteúdo absorvido e atualize os índices (`docs/README.md`, manifest, README intermediário).
+5. **Limpeza.** Antes de apagar uma fonte absorvida (MD, HTML de quadro, seção de README), faça a **auditoria de cobertura**: liste os fatos dela que descrevem o funcionamento de hoje e aponte, para cada um, onde ficou (doc, pattern ou README). O que falta entra; contradição se resolve pelo código, nunca pela fonte velha; histórico de entrega não conta como perda. Depois reaponte referências, remova o absorvido, confirme busca zero pelos nomes antigos, deduplique a prosa que repetia o conteúdo absorvido e atualize os índices (`docs/README.md`, manifest, README intermediário).
 6. **Autorrevisão.** A doc cobre o pedido? Cita fatos concretos do material de origem? Links resolvem? Diagramas renderizam? Acentuação PT-BR completa? Destino e nome seguem o app?
 
 ## Escrita
 
+- **Uma fonte por assunto.** A doc canônica explica o assunto (propósito, fluxo, arquitetura, diagramas, links para o código). O README do owner guarda interface, assinaturas e limites do pacote e aponta para a doc. O pattern ou domínio em `.context` guarda o contrato curto e aponta a doc com `canonical_doc`. Nenhum dos três copia o outro.
 - Voz ativa, uma ideia por frase, vocabulário específico. PT-BR com acentuação completa, inclusive em strings e identificadores de texto.
 - Diferencie intenção de contrato, código presente, comportamento observado e aceite humano. Plano não vira capacidade entregue.
 - Doc canônica não é diário de campanha: sem cronologia de tentativas, status de PR ou contagens que envelhecem. Constantes de ambiente (refs Supabase, projeto Vercel) têm dono no `CLAUDE.md` do app; aponte para ele em vez de copiar.
@@ -29,4 +30,6 @@ Doc com tema claro não precisa de spec, plano ou ciclo de revisão separados. F
 
 ## Verificar e entregar
 
-Confira links, paths e diagramas no menor nível capaz. Mudança só de documentação não pede stack, E2E nem Smoke inventado. Commit, PR e integração seguem as regras do app (`.claude/CLAUDE.md` §8 e §9). Relate o que foi criado, alterado, apagado e reapontado, e o que ficou sem comprovação.
+Confira links, paths e diagramas no menor nível capaz. Mermaid se confere renderizando: `npx mmdc -i diagrama.mmd -o diagrama.png` (com `-p puppeteer.json` apontando `executablePath` quando o navegador já vem instalado) e olhando o PNG. Mudança só de documentação não pede stack, E2E nem Smoke inventado. Commit, PR e integração seguem as regras do app (`.claude/CLAUDE.md` §8 e §9). Relate o que foi criado, alterado, apagado e reapontado, o resultado da auditoria de cobertura e o que ficou sem comprovação.
+
+O quadro de conceito (uma tela para humanos lembrarem a ideia) é outra skill, `visual-card`, só sob demanda; ele resume a doc canônica e nunca a substitui.

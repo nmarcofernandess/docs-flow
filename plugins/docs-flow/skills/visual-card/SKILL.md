@@ -1,26 +1,31 @@
 ---
 name: visual-card
-description: "Visual card \"Como funciona\" do DietFlow, só quando o pedido o nomeia (\"visual card\", \"card visual\", \"quadro Como funciona\"). Explica com diagramas uma regra que já vale em dev, num HTML autocontido conferido num SHA, publicado em docs/<dono>/ com ponteiro no .context. Não é doc canônica em Markdown (dev-docs), nem decisão ainda aberta, nem ajuda do nutricionista (user-docs). A porta docs-flow não encaminha para esta skill."
+description: "Quadro de conceito do DietFlow (o antigo visual card \"Como funciona\"), só quando o pedido o nomeia (\"visual card\", \"card visual\", \"quadro de conceito\", \"board de design\", \"board do como funciona\"). Uma tela que lembra a ideia de um assunto que já vale em dev: a regra, três passos desenhados, o certo e os erros prováveis, e onde vale. Vai para o canvas, ao lado dos outros quadros; não vai para docs/. Não substitui a doc canônica (dev-docs), não é decisão aberta nem ajuda do nutricionista (user-docs). A porta docs-flow não encaminha para esta skill."
 ---
 
-# Visual card "Como funciona"
+# Quadro de conceito
 
-Um visual card explica **uma regra que já vale em dev** a quem não estava na conversa, com desenhos, casos e decisões. A fonte da verdade continua no app: o pattern em `.context`, o README do owner e o código. O card é a explicação visual, fotografada num SHA, e aponta o dono sem substituí-lo.
+Um assunto do DietFlow tem três camadas, cada uma com um leitor:
 
-Faça um card só quando o pedido o nomear. A porta `docs-flow` não encaminha para cá, e esta skill não é passo de nenhuma outra.
+| Camada | Leitor | Onde mora | Quem faz |
+|---|---|---|---|
+| Doc canônica, com Mermaid, arquitetura e links para o código | Dev e IA | `docs/<tema>/` e o README do owner | `dev-docs` |
+| Contrato | IA | `.context/*.yaml`, com `canonical_doc` apontando a doc | `dev-docs` |
+| **Quadro de conceito** | Humano que quer lembrar a ideia | O canvas de quadros, um ao lado do outro | **esta skill** |
 
-O app manda. Antes de decidir destino, leia `.claude/CLAUDE.md`, `docs/README.md` e `.context/domains/manifest.yaml` do checkout.
+O quadro mostra **a ideia, não a construção**: o que não muda quando o código muda. Ele responde em 30 segundos "qual é a regra, por quê, como aparece e qual é o erro". Arquivo, símbolo, índice, contagem, SHA e PR ficam na doc, que tem dono e envelhece junto com o código; o quadro não aponta para eles.
+
+Faça um quadro só quando o pedido o nomear. A porta `docs-flow` não encaminha para cá. Se o assunto ainda não tem doc canônica, faça a doc primeiro (`dev-docs`): o quadro resume a doc, nunca a substitui.
 
 ## Como trabalhar
 
-1. **Pergunte antes de desenhar.** Escreva as 3 a 6 perguntas que o leitor faria. O card está pronto quando um leitor novo responde todas só com ele. Um assunto por card.
-2. **Confira a fonte.** Leia o dono e o código em `origin/dev`. Anote o SHA e os arquivos lidos; eles vão para o topo e o rodapé. Divergência entre código e contrato entra em "O que falta", nunca desenhada como se já valesse. Se o funcionamento não estiver claro, siga [descoberta do módulo](../../assets/playbooks/descoberta-do-modulo.md).
-3. **Monte pela [receita do visual card](../../assets/playbooks/visual-card.md):** a ordem das seções, o primitivo de cada uma, as regras de forma e o que não fazer. O porquê de cada seção está na [didática do visual card](../../assets/references/didatica-visual.md).
-4. **Gere com o kit.** Copie [`scripts/exemplo_visual_card.py`](../../scripts/exemplo_visual_card.py) e troque o conteúdo; o kit é [`scripts/visual_card.py`](../../scripts/visual_card.py), em Python 3 sem dependência.
-5. **Confira com os olhos.** `node scripts/render_check.js <card.html> <card.png>` (Playwright) tem de dar `boards:1`, `overflowX:0` e `external:0`. Depois abra o PNG e faça o teste do leitor com as perguntas do passo 1.
-6. **Publique ao lado do dono** como manda a receita: `docs/<pasta-do-dono>/como-funciona-<assunto>.html`, a chave `quadro_como_funciona` no `.context` dono e uma linha no README ou na doc canônica da pasta.
-7. **Depois do merge, republique o artifact** "Como funciona do DietFlow" com [`scripts/montar_quadros.py`](../../scripts/montar_quadros.py), no mesmo endereço (receita, seção "Montar o artifact").
+1. **A ideia em uma frase.** Escreva a regra como quem usa o produto diria ("No acervo, um nome é de um item só"). Se não cabe numa frase, são dois quadros.
+2. **Confira na fonte.** A doc canônica, o pattern e o código em `origin/dev`. A copy das telas desenhadas é a do catálogo (`src/lib/constants/messages/` e afins). Afirmação que o código não confirma não entra.
+3. **Monte pela [receita do quadro de conceito](../../assets/playbooks/quadro-de-conceito.md)**: título, porquê, três passos com um desenho cada, vereditos e alcance. O porquê de cada parte está na [didática do quadro](../../assets/references/didatica-visual.md).
+4. **Gere com o kit.** Copie [`scripts/exemplo_quadro_conceito.py`](../../scripts/exemplo_quadro_conceito.py), troque o conteúdo e rode. O kit é [`scripts/concept_board.py`](../../scripts/concept_board.py) (Python 3, sem dependência); a conferência é o [`scripts/render_check.js`](../../scripts/render_check.js) (Node com Playwright).
+5. **Olhe o PNG** e faça o teste do leitor: alguém sem contexto diz a regra e o erro provável em 30 segundos?
+6. **Publique no canvas**, como manda a receita, e diga o link.
 
 ## Entregar
 
-Docs-only: sem stack, E2E nem Smoke inventado. Commit, PR e integração seguem o app (`.claude/CLAUDE.md` §8 e §9). Relate o caminho do HTML, os ponteiros acrescentados, o SHA conferido, o resultado do `render_check` e o que ficou fora do card.
+O quadro não muda o repositório do app. Relate o título do quadro, o link do canvas, o resultado do `render_check` e qualquer divergência entre doc, contrato e código achada no caminho (ela vai para a doc ou para o dono, não para o quadro).

@@ -40,6 +40,12 @@ A release v0.1.2 foi publicada a partir do commit 71ea334609f6f7faec33414ed6a617
 
 **Limites.** Não houve exercício das skills em sessão nova, instalação Codex (CLI ausente neste host) nem execução no Cursor. Nenhuma página do app foi reescrita nem o gate do app foi rodado nesta versão.
 
+## Atualização 0.5.0 — quadro de conceito e auditoria de cobertura
+
+**Fonte e pacote.** Continuam cinco skills; a `visual-card` mantém o nome e passa a fazer o quadro de conceito de uma tela. A porta `docs-flow` não mudou. Os três catálogos e os quatro manifests concordam em 0.5.0, e `claude plugin validate` aprovou o marketplace na raiz e o pacote. Os links relativos novos resolvem; os dois links que não resolvem em `layout-fumadocs.md` são caminhos do app citados como exemplo e já existiam. A busca não acha mais `visual_card.py`, `exemplo_visual_card.py`, `montar_quadros.py` nem a receita antiga fora do histórico.
+
+**Kit.** `scripts/exemplo_quadro_conceito.py` gerou o quadro de identidade de nome. O `render_check.js` (Playwright Chromium) devolveu `boards:1`, `height:1350`, `overflowX:0` e `external:0`, e o PNG foi aberto: reproduz o quadro aprovado no canvas do DietFlow em 30/11/2026. A prancha `.dc.html` sai com a altura medida.
+
 ## Atualização 0.4.0 — visual card sob demanda
 
 **Fonte e pacote.** São cinco skills. A nova `visual-card` tem `name` igual ao diretório e só roda quando o pedido a nomeia; a porta `docs-flow` não foi alterada. Os três catálogos e os quatro manifests concordam em 0.4.0. `claude plugin validate` aprovou o marketplace na raiz e o pacote. Os links relativos novos resolvem. Não há caminho absoluto de máquina, ref de banco ou e-mail no conteúdo novo.

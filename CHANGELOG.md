@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.0 — 2026-11-30
+
+- `visual-card` vira o **quadro de conceito**: uma tela com a ideia de um assunto que já vale em dev (título que afirma a regra, o porquê, três passos com um desenho cada, o certo e os erros prováveis, e onde vale). Mostra a ideia, não a construção: sem path, símbolo, teste, SHA ou PR. Vai para o canvas de quadros, lado a lado; não vai mais para `docs/` nem ganha ponteiro no `.context`.
+- Nova receita `assets/playbooks/quadro-de-conceito.md` (anatomia, escrita, forma, conferência, publicação no canvas, atualizar e retirar). A didática (`assets/references/didatica-visual.md`) é reescrita em 12 princípios para o quadro de uma tela.
+- Novo kit `scripts/concept_board.py`: composição (`board`, `column`, `verdicts`, `scope`), desenhos de tela no tema do app (`field`, `dialog`, `button`, `preview`, `item`, `toast`, `compare`, `flow`, `arrow`) e saída em HTML autocontido, PNG e prancha `.dc.html` com a altura medida. Exemplo resolvido: `scripts/exemplo_quadro_conceito.py` (identidade de nome).
+- Saem `scripts/visual_card.py`, `scripts/exemplo_visual_card.py`, `scripts/montar_quadros.py` e a receita do card de 13 seções; o conteúdo técnico que os cards carregavam passa às docs canônicas.
+- `dev-docs`: auditoria de cobertura antes de apagar uma fonte absorvida (cada fato que descreve o hoje tem destino; contradição segue o código); uma fonte por assunto (a doc explica, o README do owner guarda interface e assinaturas, o `.context` aponta com `canonical_doc`); Mermaid conferido renderizando com `mmdc`. A consolidação em `destino-tecnico.md` ganha o passo de auditoria.
+
 ## 0.4.1 — 2026-11-30
 
 - Novo `scripts/montar_quadros.py`: lê os cards em `docs/**/como-funciona-*.html` do checkout do app e monta a página do artifact "Como funciona do DietFlow". A página tem abas por tema, um passo por card, o aviso "Mudou desde o quadro", o botão de tamanho real e o SHA de origem. Card sem tema cai em "Outros".

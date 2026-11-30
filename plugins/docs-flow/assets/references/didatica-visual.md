@@ -1,187 +1,97 @@
-# Didática do visual card "Como funciona"
+# Didática do quadro de conceito
 
-Por que o card tem a forma que tem. Cada princípio abaixo diz de onde vem, o que muda no card e o erro que ele evita. A ordem das seções da [receita do visual card](../playbooks/visual-card.md) sai daqui.
+Por que o quadro tem a forma que tem. Cada princípio diz de onde vem, o que muda no quadro e o erro que evita. A anatomia da [receita do quadro de conceito](../playbooks/quadro-de-conceito.md) sai daqui.
 
-## 1. Comece pela pergunta, não pelo assunto
-**Base.** Aprendizagem orientada a problema e *backward design*: primeiro o que a pessoa precisa conseguir fazer, depois o conteúdo.
+## 1. Os 5% da ideia: o que não envelhece
+**Base.** Separação entre conceito e implementação; o *gist* (Brainerd e Reyna): a memória de longo prazo guarda o sentido, não o detalhe literal.
 
-**No card.**
-- Antes de desenhar, escreva as perguntas que o leitor faria. Cada seção responde uma delas. O exemplo tem um comentário por seção com a pergunta.
-- O `lede` diz o que o leitor vai saber no fim ("Ao fim deste card você sabe...").
+**No quadro.** Só entra o que continuaria verdade depois de um refactor: a regra, o porquê, como a pessoa vê, o erro. Arquivo, símbolo, índice, teste, contagem, SHA e PR são da doc.
 
-**Evita** o card-inventário, que lista tudo o que existe e não responde nada.
+**Evita** o quadro que mente em silêncio na primeira mudança de código, e o quadro-muralha que ninguém lê.
 
 ## 2. A regra primeiro: organizador prévio
-**Base.** Ausubel: dar logo no começo uma moldura curta e geral ajuda a encaixar os detalhes que vêm depois.
+**Base.** Ausubel: uma moldura curta e geral no começo ajuda a encaixar o resto.
 
-**No card.**
-- O bloco escuro `rule()` vem logo depois do cabeçalho: a regra em uma frase e, ao lado, o porquê.
-- As leis do projeto que sustentam a regra aparecem como rótulos.
+**No quadro.** O título afirma a regra. Quem lê só o título já levou o principal.
 
 **Evita** o leitor chegar ao fim sem saber qual era a regra.
 
-## 3. Diga o porquê de toda regra: interrogação elaborativa
+## 3. O porquê junto da regra: interrogação elaborativa
 **Base.** Perguntar "por que isto é assim?" fixa mais do que repetir o fato.
 
-**No card.**
-- O porquê é obrigatório na `rule()`.
-- Na tabela "Não faça", o erro vem acompanhado da consequência.
-- Os `principles()` são os poucos porquês que seguram a regra.
+**No quadro.** O lede é o porquê, em uma ou duas frases, na língua de quem usa.
 
 **Evita** a regra decorada que quebra no primeiro caso diferente.
 
-## 4. Os termos antes do conteúdo: pré-treino
-**Base.** Mayer: aprender os nomes dos componentes antes de ver o funcionamento reduz a carga na hora do fluxo.
+## 4. Concreto antes do abstrato: *concreteness fading*
+**Base.** Começar por casos concretos e chegar à forma geral.
 
-**No card.**
-- `glossary()` com 2 a 6 termos, uma frase cada.
-- Só entra termo que aparece depois no card e que o leitor pode não conhecer.
-
-**Evita** o fluxo cheio de palavras que o leitor ainda decifra enquanto tenta acompanhar a ordem.
-
-## 5. Concreto antes do abstrato: *concreteness fading*
-**Base.** Começar por casos concretos e só depois chegar à forma geral.
-
-**No card.**
-- `pairs()` mostra casos reais ("Café da manhã" contra "cafe da manha") antes da árvore de decisão.
-- Valores e telas de verdade, mas com exemplos fictícios.
+**No quadro.** Cada passo tem um desenho de tela ou de caso real ("Café da Manhã" contra "cafe da manha"), com dado fictício e copy verdadeira.
 
 **Evita** a definição abstrata que ninguém consegue aplicar.
 
-## 6. Exemplo e não-exemplo: contraste
-**Base.** Ensino de conceitos (Tennyson, Engelmann): um conceito se aprende pelo que ele é e pelo que ele não é. O melhor par é o que difere em um traço só.
+## 5. Exemplo e não-exemplo: contraste
+**Base.** Ensino de conceitos (Tennyson, Engelmann): o conceito se aprende pelo que é e pelo que não é; o melhor par difere em um traço só.
 
-**No card.**
-- `verdicts()` põe Certo e Errado lado a lado.
-- `pairs()` mostra casos-limite que quase são iguais, como "B 12" contra "B12".
-- `before_after()` contrasta o mesmo caso antes e agora.
+**No quadro.** `compare` põe casos-limite lado a lado ("B 12" contra "B12"); os vereditos põem o certo ao lado dos erros prováveis; o alcance diz onde a regra não vale.
 
 **Evita** a generalização errada, quando o leitor aplica a regra onde ela não vale.
 
-## 7. Exemplo resolvido: *worked example*
-**Base.** Sweller: para quem está começando, ver um problema resolvido passo a passo ensina mais do que resolver sozinho.
+## 6. Poucos passos resolvidos: *worked example* e carga cognitiva
+**Base.** Sweller e Cowan: quem começa aprende vendo o caso resolvido, e a memória de trabalho segura poucas coisas novas de uma vez.
 
-**No card.**
-- `lanes()` mostra o passo a passo de um caso típico.
-- Cada passo diz quem age (Pessoa, Tela, Servidor ou Banco) e o que acontece.
+**No quadro.** Três passos, um desenho cada, numerados na ordem em que a pessoa os vive.
 
-**Evita** a carga de reconstruir o fluxo a partir da regra.
+**Evita** o fluxo completo que o leitor abandona na metade. O fluxo completo é da doc, em Mermaid.
 
-## 8. Transferência: como decidir num caso novo
-**Base.** Aprender só vale se o leitor consegue usar o que aprendeu num caso que o card não mostrou.
+## 7. Palavra e desenho juntos: Mayer
+**Base.** Paivio e Mayer: palavra e imagem juntas ensinam mais; o rótulo fica junto do que nomeia; destaque só o que decide; tire o que não serve; não repita em texto o que o desenho diz.
 
-**No card.**
-- `decision_tree()` com 2 a 5 perguntas em ordem. A primeira resposta que serve decide.
-- Cada resposta termina numa ação concreta ("declare a política em `NAME_POLICIES`").
+**No quadro.** Rótulo dentro do desenho, legenda curta embaixo, negrito só na palavra que decide, nada decorativo.
 
-**Evita** o card que só explica o passado.
+**Evita** o desenho que ninguém sabe ler e o texto que repete o desenho.
 
-## 9. Palavra e desenho juntos: codificação dupla e princípios de Mayer
-**Base.** Paivio (codificação dupla) e Mayer (aprendizagem multimídia). Cinco ideias:
-- **Multimídia:** palavra e imagem juntas ensinam mais do que palavra sozinha.
-- **Contiguidade espacial:** o rótulo fica junto do que ele nomeia.
-- **Sinalização:** destaque o que importa.
-- **Coerência:** tire o que não serve à pergunta.
-- **Redundância:** não repita em texto o que o desenho já diz.
+## 8. Erros prováveis: *misconceptions*
+**Base.** Dizer em voz alta o erro mais comum desarma o erro.
 
-**No card.**
-- Cada `flow()` tem um `cap` que diz como ler o desenho.
-- Os rótulos ficam dentro das caixas.
-- O negrito marca só a palavra que decide.
-- Nada decorativo: nem ícone sem função, nem cor sem significado.
-
-**Evita** o desenho bonito que ninguém sabe ler e o texto que repete o desenho.
-
-## 10. Carga cognitiva: um assunto, poucos elementos
-**Base.** Sweller (carga cognitiva) e Miller e Cowan (memória de trabalho): o leitor segura poucas coisas novas de uma vez.
-
-**No card.**
-- Um assunto por card.
-- Até 6 caixas por `flow()`, até 6 princípios e de 2 a 5 perguntas na árvore.
-- Seções curtas, cada uma com uma tarefa (segmentação).
-
-**Evita** o card-muralha que o leitor abandona na metade.
-
-## 11. Hierarquia visual e leitura em F: divulgação progressiva
-**Base.** Nielsen (leitura em F e em camadas): quem lê na tela passa os olhos pelos títulos e começos de linha e só aprofunda onde interessa.
-
-**No card.**
-- A ordem é título, lede, regra, seções e rodapé.
-- Os títulos de seção dizem do que a seção trata ("Quem decide", "O que falta").
-- A primeira coluna das tabelas é o que o leitor procura.
-
-**Evita** a resposta enterrada no meio de um parágrafo.
-
-## 12. Cor com significado fixo
-**Base.** Gestalt (semelhança) e acessibilidade: cor consistente vira linguagem. A cor nunca é o único sinal.
-
-**No card.**
-- O mapa `TONE` do kit: verde é certo, vermelho é errado, amarelo é atenção, azul é tela, escuro é servidor ou regra, cinza é contexto.
-- Todo selo colorido também tem texto ("Certo", "Mesmo", "Diferente").
-
-**Evita** o leitor daltônico ou com o card impresso em P&B ficar sem a informação.
-
-## 13. Erros prováveis: *misconceptions*
-**Base.** Ensino orientado a concepções erradas: dizer em voz alta o erro mais comum desarma o erro.
-
-**No card.**
-- `donts()` com 2 a 5 erros reais. Os melhores são os que já aconteceram no projeto (ILIKE como curinga, renomear sozinho, toast no lugar da etapa).
+**No quadro.** Dois vereditos vermelhos com os erros que já aconteceram ou que a intuição sugere ("travar o Salvar", "renomear sozinho").
 
 **Evita** a repetição do mesmo bug por quem não viu o primeiro.
 
-## 14. Âncora na verdade: onde mora e o que segura
-**Base.** Aprendizagem situada: saber onde a regra vive, e o que a protege, é parte de saber a regra.
+## 9. Cor com significado fixo
+**Base.** Gestalt (semelhança) e acessibilidade: cor consistente vira linguagem; a cor nunca é o único sinal.
 
-**No card.**
-- `owners()` aponta o arquivo dono de cada parte.
-- `holds()` lista o teste, tipo ou gate que pega a quebra.
-- O card nunca é o dono.
+**No quadro.** Verde certo, vermelho errado ou em uso, amarelo atenção, azul informação, cinza contexto, em todos os quadros. Todo selo colorido tem texto.
 
-**Evita** a segunda fonte da verdade, que envelhece em silêncio.
+**Evita** o leitor daltônico, ou o quadro impresso em preto e branco, ficar sem a informação.
 
-## 15. Honestidade sobre o que falta
-**Base.** Calibração da confiança: o leitor confia mais num material que diz o que ainda não sabe.
+## 10. Lado a lado: comparação entre quadros
+**Base.** Aprendizagem por comparação (Gentner): ver estruturas parecidas juntas revela o padrão.
 
-**No card.**
-- `gaps()` com item, dono e gatilho. Sem pendência, diga isso.
+**No quadro.** Todos os quadros têm a mesma anatomia e ficam lado a lado no canvas. O leitor reconhece a forma e vai direto à regra.
 
-**Evita** o "está tudo pronto" que não está.
+**Evita** cada quadro com uma gramática própria que precisa ser reaprendida.
 
-## 16. Proveniência: o card é uma foto
-**Base.** Rastreabilidade: uma explicação sem data e sem fonte não pode ser conferida.
+## 11. Recuperação: o teste do leitor
+**Base.** Efeito de teste (Roediger e Karpicke): tentar responder mostra o que ficou.
 
-**No card.**
-- O `sha=` aparece no topo.
-- O rodapé lista os arquivos conferidos.
-- Quem lê depois sabe de quando é a foto e onde conferir se ainda vale.
+**No quadro.** Com o PNG só, um leitor sem contexto diz a regra, o porquê e o erro provável em 30 segundos.
 
-**Evita** o card velho lido como atual.
+**Evita** o quadro que o autor entende e o leitor não.
 
-## 17. Recuperação: o teste do leitor
-**Base.** Efeito de teste (Roediger e Karpicke): tentar lembrar, ou responder, mostra o que de fato ficou.
+## 12. Linguagem clara e profissional
+**Base.** Linguagem simples (*plain language*): palavra concreta, frase curta, voz ativa.
 
-**No card.**
-- Depois de pronto, responda as perguntas do passo 1 olhando só o PNG.
-- No DietFlow, um chat novo sem contexto deve responder em segundos.
+**No quadro.** Português com acento, sem humor, gíria, metáfora ou título-slogan. Título de passo afirma o que acontece.
 
-**Evita** o card que o autor entende e o leitor não.
+**Evita** o quadro que envelhece com a piada do dia e o termo que só a conversa entendia.
 
-## 18. Linguagem: clara e profissional
-**Base.** Linguagem simples (*plain language*) e Strunk: palavra concreta, frase curta, voz ativa.
+## Checklist antes de publicar
 
-**No card.**
-- Português com acento.
-- Sem humor, gíria, metáfora dramática ou título-slogan.
-- Paths, comandos e nomes de função exatos, em `código`.
-
-**Evita** o card que envelhece com a piada do dia e o termo que só a conversa entendia.
-
-## Checklist rápido antes de publicar
-- [ ] As 3 a 6 perguntas do leitor têm resposta no card, cada uma numa seção.
-- [ ] A regra está em uma frase, com o porquê.
-- [ ] Há pelo menos um exemplo e um não-exemplo.
-- [ ] Há uma árvore ou um passo a passo para o caso novo.
-- [ ] Toda afirmação saiu de arquivo lido no SHA do rodapé.
-- [ ] O `render_check` deu `boards:1`, `overflowX:0` e `external:0`, e o PNG foi olhado.
+- [ ] O título afirma a regra e o lede diz o porquê.
+- [ ] Três passos (ou dois, ou quatro, com motivo), cada um com um desenho e uma legenda curta.
+- [ ] Há exemplo e não-exemplo: os vereditos e, se couber, um `compare` ou o alcance.
+- [ ] Nenhum path, símbolo, teste, contagem, SHA ou PR.
+- [ ] A copy das telas é a do catálogo, e a afirmação foi conferida na doc e no código.
+- [ ] O `render_check` passou, o PNG foi olhado e cabe numa tela.
 - [ ] As cores seguem o mapa e todo selo colorido tem texto.
-- [ ] O card aponta o dono e não o substitui.

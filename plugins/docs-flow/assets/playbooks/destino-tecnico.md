@@ -31,7 +31,7 @@ Dietflow-app/
 | Decisão de reunião | `docs/atas-reunioes/ATA-<TEMA>-AAAA-MM-DD.html` |
 | Interface, props e limites de um componente ou lib | `src/<area>/README.md`, focado, apontando para a doc canônica do tema |
 | Pipeline de schema ou seed | `prisma/README.md` ou o README do domínio do seed |
-| Regra de uso de um mecanismo (quando, onde, proibido) | `.context/patterns/<topico>.yaml`, registrado no manifest |
+| Regra de uso de um mecanismo (quando, onde, proibido) | `.context/patterns/<topico>.yaml`, registrado no manifest, com `canonical_doc` apontando a doc do tema |
 | Mapa ou contrato de domínio | `.context/domains/<dominio>.yaml` |
 | Lei que vale em qualquer módulo | `.context/leis.yaml`, com a linha de pergunta em `manifest.yaml#entry_points` |
 | Trabalho em andamento (PRD, SPEC, PLAN, pesquisa, prova pendente) | `specs/<NNN>-<slug>/`, no formato das specs vizinhas |
@@ -65,11 +65,12 @@ HTML didático só quando houver leitor que precisa dele (aula, compartilhamento
 | Passo | Como |
 |---|---|
 | 1. Mapear referências | `rg -n "<nome-antigo-1>\|<nome-antigo-2>" --glob '!node_modules'` em MD, TS, JSON e YAML |
-| 2. Escrever a doc nova | Absorve o que ainda é verdadeiro; o que divergir do código se confere antes |
-| 3. Reapontar | Cada referência passa a apontar para o novo destino |
-| 4. Deduplicar | A prosa que repetia o conteúdo absorvido encolhe para um link; trocar só o link é meio serviço |
-| 5. Remover | `git rm` dos absorvidos |
-| 6. Busca zero | Repita o passo 1; só o histórico pode citar o nome antigo |
-| 7. Índices | `docs/README.md`, manifest e READMEs intermediários |
+| 2. Auditar a cobertura | Liste os fatos de cada fonte que descrevem o funcionamento de hoje e marque onde cada um vai morar. Confira no código o que for duvidoso ou contraditório; histórico de entrega não é fato a preservar |
+| 3. Escrever a doc nova | Absorve o que a auditoria marcou; o que divergir do código segue o código |
+| 4. Reapontar | Cada referência passa a apontar para o novo destino |
+| 5. Deduplicar | A prosa que repetia o conteúdo absorvido encolhe para um link; trocar só o link é meio serviço |
+| 6. Remover | `git rm` dos absorvidos |
+| 7. Busca zero | Repita o passo 1; só o histórico pode citar o nome antigo |
+| 8. Índices | `docs/README.md`, manifest e READMEs intermediários |
 
 Mensagem de commit e integração seguem o app. Um commit coerente por consolidação facilita a revisão.

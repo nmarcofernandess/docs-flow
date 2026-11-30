@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "docs-flow",
-      "version": "0.4.1",
+      "version": "0.5.0",
       "description": "Porta única Docs Flow: encaminha para Dev Docs (docs/ do app), User Docs (ajuda do nutricionista, uma página por tópico) e Admin Docs (manual do Admin), com receitas, layout fumadocs e medidor.",
       "author": {
         "name": "Marco Antonio",

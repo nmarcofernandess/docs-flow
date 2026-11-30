@@ -1,5 +1,5 @@
-// Confere um visual card: abre no Chromium, mede, fotografa e acusa requisição externa.
-// Uso: node render_check.js <card.html> <saida.png> [largura=1920]
+// Confere um quadro de conceito: abre no Chromium, mede, fotografa e acusa vazamento e requisição externa.
+// Uso: node render_check.js <quadro.html> <saida.png> [largura=1920]
 // Saída: uma linha JSON {height, boards, external, overflowX}. Sai com código 1 se algo falhar.
 const { chromium } = require('playwright');
 const path = require('path');
